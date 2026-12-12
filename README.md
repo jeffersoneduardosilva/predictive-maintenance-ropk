@@ -20,8 +20,26 @@ nenhum equipamento pode emitir rádio durante as observações.
 | | Estágio 1: detecção | Estágio 2: diagnóstico |
 |---|---|---|
 | Pergunta | O motor saiu do normal? | Qual é a falha provável? |
-| Como | Compara cada janela com os outros motores (Z-score), com o normal do grupo (Isolation Forest) e com o normal do próprio motor (Mahalanobis) | Mede a energia nas frequências características de cada falha (espectro e envelope) e aplica regras |
+| Como | Compara cada janela com os outros motores do mesmo grupo (Z-score), com o histórico normal do grupo (Isolation Forest) e com o histórico normal do próprio motor (Mahalanobis) | Mede a energia nas frequências características de cada falha (espectro e envelope) e aplica regras |
 | Usa rótulos? | Não | Não |
+
+Grupo são os quatro motores do mesmo eixo (azimute ou elevação), que fazem o mesmo movimento. Motores de eixos
+diferentes não são comparados entre si, nem estados de operação diferentes.
+
+> **Z-score e Isolation Forest: qual é a diferença?** Os dois usam o grupo, mas a referência é outra.
+>
+> - O **Z-score** compara com o **presente**: como este motor está vibrando em relação aos outros três, no mesmo
+>   momento? Usa um só atributo, o RMS, e não precisa de histórico. Não percebe quando os quatro pioram juntos.
+> - O **Isolation Forest** compara com o **passado**: esta janela se parece com o que o grupo já mostrou em operação
+>   normal? Um único modelo aprende com as janelas normais dos quatro motores reunidas e usa vários atributos ao mesmo
+>   tempo. Percebe quando o grupo inteiro muda, mas precisa de histórico normal.
+>
+> Exemplo: se os quatro motores passam a vibrar mais ao mesmo tempo, o Z-score não acusa, porque nenhum se afastou dos
+> outros; o Isolation Forest pode acusar, porque o grupo saiu do seu normal.
+
+Nas bases públicas não há um grupo de motores: o Isolation Forest e a Mahalanobis aprendem com as janelas saudáveis
+da própria base. Na coleta piloto, os motores foram medidos um de cada vez, e o Z-score compara o mesmo trecho do
+movimento de cada um.
 
 Os rótulos das bases públicas servem só para conferir o resultado. A lógica é a mesma em todas as bases; o que muda
 é o **perfil físico** da máquina (rotação, rolamento, eixos do sensor), em
