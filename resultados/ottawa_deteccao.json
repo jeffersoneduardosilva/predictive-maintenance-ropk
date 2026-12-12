@@ -1,0 +1,53 @@
+{
+  "programa": "validacao/ottawa_deteccao.py",
+  "base": "Ottawa",
+  "estagio": "deteccao",
+  "versoes": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2"
+  },
+  "atributos": [
+    "rms_sobre_normal",
+    "1x_sobre_normal",
+    "2x1x_sobre_normal",
+    "desvio_de_fase",
+    "curtose"
+  ],
+  "janelas_treino": 48,
+  "janelas_avaliadas": 688,
+  "limite_d2": 11.070497693516351,
+  "tecnicas": {
+    "Isolation Forest": {
+      "tpr": 93.4375,
+      "fpr": 8.333333333333334,
+      "vp": 598,
+      "fn": 42,
+      "fp": 4,
+      "vn": 44
+    },
+    "Mahalanobis": {
+      "tpr": 100.0,
+      "fpr": 16.666666666666668,
+      "vp": 640,
+      "fn": 0,
+      "fp": 8,
+      "vn": 40
+    },
+    "Combinado": {
+      "tpr": 100.0,
+      "fpr": 16.666666666666668,
+      "vp": 640,
+      "fn": 0,
+      "fp": 8,
+      "vn": 40
+    }
+  },
+  "tpr_por_falha_combinado": {
+    "barras_quebradas": 100.0,
+    "desalinhamento": 100.0,
+    "desbalanceamento": 100.0,
+    "rotor_empenado": 100.0
+  }
+}

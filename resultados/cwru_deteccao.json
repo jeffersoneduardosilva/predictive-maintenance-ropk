@@ -1,0 +1,52 @@
+{
+  "programa": "validacao/cwru_deteccao.py",
+  "base": "CWRU",
+  "estagio": "deteccao",
+  "versoes": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2"
+  },
+  "atributos": [
+    "rms",
+    "curtose",
+    "curtose_envelope",
+    "maior_banda_defeito",
+    "maior_envelope_defeito"
+  ],
+  "janelas_treino": 50,
+  "janelas_avaliadas": 770,
+  "limite_d2": 11.070497693516351,
+  "tecnicas": {
+    "Isolation Forest": {
+      "tpr": 89.86111111111111,
+      "fpr": 8.0,
+      "vp": 647,
+      "fn": 73,
+      "fp": 4,
+      "vn": 46
+    },
+    "Mahalanobis": {
+      "tpr": 76.66666666666667,
+      "fpr": 0.0,
+      "vp": 552,
+      "fn": 168,
+      "fp": 0,
+      "vn": 50
+    },
+    "Combinado": {
+      "tpr": 89.86111111111111,
+      "fpr": 8.0,
+      "vp": 647,
+      "fn": 73,
+      "fp": 4,
+      "vn": 46
+    }
+  },
+  "tpr_por_falha_combinado": {
+    "rolamento_esfera": 81.66666666666667,
+    "rolamento_pista_externa": 87.91666666666667,
+    "rolamento_pista_interna": 100.0
+  }
+}

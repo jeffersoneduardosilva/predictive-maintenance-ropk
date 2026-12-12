@@ -1,0 +1,52 @@
+{
+  "programa": "validacao/mendeley_deteccao.py",
+  "base": "Mendeley",
+  "estagio": "deteccao",
+  "versoes": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2"
+  },
+  "atributos": [
+    "log_rms_sobre_normal",
+    "log_1x_sobre_normal",
+    "log_2x1x_sobre_normal",
+    "log_harmonicos_sobre_1x",
+    "curtose"
+  ],
+  "janelas_treino": 90,
+  "janelas_avaliadas": 990,
+  "limite_d2": 11.070497693516351,
+  "tecnicas": {
+    "Isolation Forest": {
+      "tpr": 75.77777777777777,
+      "fpr": 7.777777777777778,
+      "vp": 682,
+      "fn": 218,
+      "fp": 7,
+      "vn": 83
+    },
+    "Mahalanobis": {
+      "tpr": 87.22222222222223,
+      "fpr": 8.88888888888889,
+      "vp": 785,
+      "fn": 115,
+      "fp": 8,
+      "vn": 82
+    },
+    "Combinado": {
+      "tpr": 87.44444444444444,
+      "fpr": 11.11111111111111,
+      "vp": 787,
+      "fn": 113,
+      "fp": 10,
+      "vn": 80
+    }
+  },
+  "tpr_por_falha_combinado": {
+    "desalinhamento": 62.33333333333333,
+    "desbalanceamento": 100.0,
+    "folga": 100.0
+  }
+}

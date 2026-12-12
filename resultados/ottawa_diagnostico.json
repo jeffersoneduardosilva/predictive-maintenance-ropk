@@ -1,0 +1,40 @@
+{
+  "programa": "validacao/ottawa_diagnostico.py",
+  "base": "Ottawa",
+  "estagio": "diagnostico",
+  "versoes": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2"
+  },
+  "janelas_avaliadas": 184,
+  "matriz": {
+    "normal": {
+      "normal": 24,
+      "falha_rotor": 0
+    },
+    "falha_rotor": {
+      "normal": 10,
+      "falha_rotor": 150
+    }
+  },
+  "acerto_por_classe": {
+    "normal": 100.0,
+    "falha_rotor": 93.75
+  },
+  "falhas_apontadas_como_falha": 93.75,
+  "falha_de_rotor_por_falha_real": {
+    "barras_quebradas": 87.5,
+    "desalinhamento": 100.0,
+    "desbalanceamento": 100.0,
+    "rotor_empenado": 87.5
+  },
+  "separacao_correta": {
+    "geral": 62.5,
+    "desalinhamento, sem carga": 50.0,
+    "desalinhamento, com carga": 50.0,
+    "desbalanceamento, sem carga": 100.0,
+    "desbalanceamento, com carga": 50.0
+  }
+}

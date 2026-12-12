@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Bases publicas: cada um baixa da origem (dados/README.md)
+dados/*/
+
+# Firmware: credenciais e saida de compilacao
+firmware/**/config.h
+firmware/**/.pio/

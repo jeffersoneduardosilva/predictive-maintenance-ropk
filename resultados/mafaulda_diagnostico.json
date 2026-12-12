@@ -1,0 +1,30 @@
+{
+  "programa": "validacao/mafaulda_diagnostico.py",
+  "base": "MAFAULDA",
+  "estagio": "diagnostico",
+  "versoes": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2"
+  },
+  "janelas_avaliadas": 800,
+  "matriz": {
+    "desbalanceamento": {
+      "desbalanceamento": 342,
+      "desalinhamento": 42,
+      "indeterminado": 16
+    },
+    "desalinhamento": {
+      "desbalanceamento": 86,
+      "desalinhamento": 221,
+      "indeterminado": 93
+    }
+  },
+  "acerto_por_classe": {
+    "desbalanceamento": 85.5,
+    "desalinhamento": 55.25
+  },
+  "janelas_classificadas": 691,
+  "separacao_correta": 81.47612156295224
+}

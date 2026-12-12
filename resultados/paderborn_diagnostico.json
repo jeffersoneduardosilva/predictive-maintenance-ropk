@@ -1,0 +1,35 @@
+{
+  "programa": "validacao/paderborn_diagnostico.py",
+  "base": "Paderborn",
+  "estagio": "diagnostico",
+  "versoes": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2"
+  },
+  "janelas_avaliadas": 359,
+  "matriz": {
+    "normal": {
+      "normal": 61,
+      "rolamento_pista_externa": 6,
+      "rolamento_pista_interna": 5
+    },
+    "rolamento_pista_externa": {
+      "normal": 126,
+      "rolamento_pista_externa": 18,
+      "rolamento_pista_interna": 0
+    },
+    "rolamento_pista_interna": {
+      "normal": 116,
+      "rolamento_pista_externa": 5,
+      "rolamento_pista_interna": 22
+    }
+  },
+  "acerto_por_classe": {
+    "normal": 84.72222222222223,
+    "rolamento_pista_externa": 12.5,
+    "rolamento_pista_interna": 15.384615384615385
+  },
+  "falhas_apontadas_como_falha": 15.679442508710801
+}

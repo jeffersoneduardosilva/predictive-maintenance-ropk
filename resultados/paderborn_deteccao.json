@@ -1,0 +1,51 @@
+{
+  "programa": "validacao/paderborn_deteccao.py",
+  "base": "Paderborn",
+  "estagio": "deteccao",
+  "versoes": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2"
+  },
+  "atributos": [
+    "rms",
+    "curtose",
+    "curtose_envelope",
+    "maior_banda_defeito",
+    "maior_envelope_defeito"
+  ],
+  "janelas_treino": 72,
+  "janelas_avaliadas": 359,
+  "limite_d2": 11.070497693516351,
+  "tecnicas": {
+    "Isolation Forest": {
+      "tpr": 28.9198606271777,
+      "fpr": 6.944444444444445,
+      "vp": 83,
+      "fn": 204,
+      "fp": 5,
+      "vn": 67
+    },
+    "Mahalanobis": {
+      "tpr": 37.63066202090592,
+      "fpr": 1.3888888888888888,
+      "vp": 108,
+      "fn": 179,
+      "fp": 1,
+      "vn": 71
+    },
+    "Combinado": {
+      "tpr": 42.1602787456446,
+      "fpr": 6.944444444444445,
+      "vp": 121,
+      "fn": 166,
+      "fp": 5,
+      "vn": 67
+    }
+  },
+  "tpr_por_falha_combinado": {
+    "rolamento_pista_externa": 51.388888888888886,
+    "rolamento_pista_interna": 32.86713286713287
+  }
+}

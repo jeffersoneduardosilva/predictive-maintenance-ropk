@@ -1,0 +1,632 @@
+{
+  "inventario_por_tipo": [
+    {
+      "tipo": "engrenagens",
+      "arquivos": 2,
+      "mb": 31.3,
+      "total_min": 7.3,
+      "util_min": 6.8,
+      "girando_min": 0.0,
+      "parado_min": 5.6,
+      "leituras_uteis": 320300
+    },
+    {
+      "tipo": "motor1_primeira_rodada",
+      "arquivos": 3,
+      "mb": 72.7,
+      "total_min": 16.7,
+      "util_min": 15.9,
+      "girando_min": 4.7,
+      "parado_min": 11.1,
+      "leituras_uteis": 746450
+    },
+    {
+      "tipo": "outros_pontos",
+      "arquivos": 16,
+      "mb": 260.2,
+      "total_min": 61.0,
+      "util_min": 57.6,
+      "girando_min": 41.8,
+      "parado_min": 15.4,
+      "leituras_uteis": 2700700
+    },
+    {
+      "tipo": "ponto_motor",
+      "arquivos": 8,
+      "mb": 138.5,
+      "total_min": 32.1,
+      "util_min": 29.5,
+      "girando_min": 21.2,
+      "parado_min": 8.2,
+      "leituras_uteis": 1383050
+    }
+  ],
+  "inventario_total": {
+    "arquivos": 29,
+    "mb": 502.8,
+    "total_min": 117.1,
+    "util_min": 109.9,
+    "girando_min": 67.6,
+    "parado_min": 40.4,
+    "leituras_uteis": 5150500,
+    "saltos_dentro_das_capturas": 0
+  },
+  "velocidade_antena_graus_s": 0.4,
+  "ruido_parado_mg": {
+    "el1": 15.0,
+    "el2": 19.0,
+    "el4": 16.8,
+    "az1": 16.7,
+    "az2": 16.6,
+    "az3": 17.4,
+    "az4": 16.7
+  },
+  "razao_par_variacao_max_abs": {
+    "el1/el3|sobe": 0.033,
+    "el1/el3|desce": 0.172,
+    "el2/el4|desce": 0.062,
+    "az2/az3|direita": 0.123,
+    "az2/az3|esquerda": 0.162,
+    "az1/az4|direita": 0.044,
+    "az1/az4|esquerda": 0.084
+  },
+  "rms_movimento_mg_min_max": [
+    131.4,
+    409.6
+  ],
+  "frequencias_trem_hz": {
+    "motor_1x": 20.20777777777778,
+    "coroa_entrada": 3.367962962962963,
+    "engrenamento_entrada": 202.07777777777778
+  },
+  "fs_medida_hz": {
+    "el1": 779.7,
+    "el2": 781.8,
+    "el3": 779.5,
+    "el4": 779.3,
+    "az1": 781.1,
+    "az2": 782.3,
+    "az3": 782.7,
+    "az4": 782.7
+  },
+  "janelas_10s_movimento": 106,
+  "janelas_2s_movimento": 560,
+  "rms_medio_mg": {
+    "az1|direita": 134.1,
+    "az1|esquerda": 159.8,
+    "az2|direita": 231.6,
+    "az2|esquerda": 277.1,
+    "az3|direita": 223.5,
+    "az3|esquerda": 261.1,
+    "az4|direita": 146.8,
+    "az4|esquerda": 145.4,
+    "el1|desce": 201.4,
+    "el1|sobe": 397.5,
+    "el2|desce": 174.1,
+    "el2|sobe": 167.4,
+    "el3|desce": 232.0,
+    "el3|sobe": 404.7,
+    "el4|desce": 149.1,
+    "el4|sobe": 208.9
+  },
+  "razao_par_alto_baixo": {
+    "sobe": 2.13,
+    "desce": 1.34,
+    "direita": 1.62,
+    "esquerda": 1.76
+  },
+  "cv_rms_janelas": {
+    "mediana": 0.018,
+    "max": 0.0996
+  },
+  "z_nivel_alarmes": {
+    "janelas": 22,
+    "total": 106
+  },
+  "z_mudanca_alarmes": {
+    "janelas": 11,
+    "total": 105
+  },
+  "z_mudanca_criticos": [
+    {
+      "motor_id": "el3",
+      "sentido": "desce",
+      "janela": 5,
+      "mudanca": 0.172,
+      "z_mudanca": 4.462
+    },
+    {
+      "motor_id": "el3",
+      "sentido": "desce",
+      "janela": 6,
+      "mudanca": 0.227,
+      "z_mudanca": 5.462
+    },
+    {
+      "motor_id": "az3",
+      "sentido": "direita",
+      "janela": 1,
+      "mudanca": -0.097,
+      "z_mudanca": -4.845
+    },
+    {
+      "motor_id": "az3",
+      "sentido": "direita",
+      "janela": 4,
+      "mudanca": -0.074,
+      "z_mudanca": -4.426
+    }
+  ],
+  "z_nivel_max_abs_por_sentido_motor": {
+    "desce|el1": 0.62,
+    "desce|el2": 0.62,
+    "desce|el3": 1.97,
+    "desce|el4": 1.26,
+    "direita|az1": 0.78,
+    "direita|az2": 0.75,
+    "direita|az3": 0.73,
+    "direita|az4": 0.68,
+    "esquerda|az1": 0.68,
+    "esquerda|az2": 0.88,
+    "esquerda|az3": 0.68,
+    "esquerda|az4": 0.76,
+    "sobe|el1": 7.97,
+    "sobe|el2": 10.66,
+    "sobe|el3": 8.35,
+    "sobe|el4": 7.97
+  },
+  "sigma_robusto_mudanca": 0.0438,
+  "mudanca_minima_z3": 0.1313,
+  "isolation_forest": {
+    "marcadas": 34,
+    "total": 277,
+    "por_motor_sentido": [
+      {
+        "motor": "az1",
+        "sentido": "direita",
+        "n": 19,
+        "marcadas": 0,
+        "pct": 0.0
+      },
+      {
+        "motor": "az2",
+        "sentido": "direita",
+        "n": 19,
+        "marcadas": 0,
+        "pct": 0.0
+      },
+      {
+        "motor": "az3",
+        "sentido": "direita",
+        "n": 18,
+        "marcadas": 0,
+        "pct": 0.0
+      },
+      {
+        "motor": "az4",
+        "sentido": "direita",
+        "n": 19,
+        "marcadas": 0,
+        "pct": 0.0
+      },
+      {
+        "motor": "az1",
+        "sentido": "esquerda",
+        "n": 19,
+        "marcadas": 0,
+        "pct": 0.0
+      },
+      {
+        "motor": "az2",
+        "sentido": "esquerda",
+        "n": 14,
+        "marcadas": 3,
+        "pct": 21.4
+      },
+      {
+        "motor": "az3",
+        "sentido": "esquerda",
+        "n": 19,
+        "marcadas": 0,
+        "pct": 0.0
+      },
+      {
+        "motor": "az4",
+        "sentido": "esquerda",
+        "n": 19,
+        "marcadas": 0,
+        "pct": 0.0
+      },
+      {
+        "motor": "el1",
+        "sentido": "desce",
+        "n": 19,
+        "marcadas": 6,
+        "pct": 31.6
+      },
+      {
+        "motor": "el2",
+        "sentido": "desce",
+        "n": 18,
+        "marcadas": 0,
+        "pct": 0.0
+      },
+      {
+        "motor": "el3",
+        "sentido": "desce",
+        "n": 19,
+        "marcadas": 12,
+        "pct": 63.2
+      },
+      {
+        "motor": "el4",
+        "sentido": "desce",
+        "n": 18,
+        "marcadas": 1,
+        "pct": 5.6
+      },
+      {
+        "motor": "el1",
+        "sentido": "sobe",
+        "n": 19,
+        "marcadas": 6,
+        "pct": 31.6
+      },
+      {
+        "motor": "el2",
+        "sentido": "sobe",
+        "n": 18,
+        "marcadas": 0,
+        "pct": 0.0
+      },
+      {
+        "motor": "el3",
+        "sentido": "sobe",
+        "n": 19,
+        "marcadas": 5,
+        "pct": 26.3
+      },
+      {
+        "motor": "el4",
+        "sentido": "sobe",
+        "n": 1,
+        "marcadas": 1,
+        "pct": 100.0
+      }
+    ]
+  },
+  "mahalanobis": {
+    "outros_motores_pct_critico_min": 100.0,
+    "proprio_motor_pct_critico": [
+      {
+        "ref": "az1",
+        "sentido": "direita",
+        "n": 19,
+        "pct_critico": 0.0
+      },
+      {
+        "ref": "az2",
+        "sentido": "direita",
+        "n": 19,
+        "pct_critico": 10.5
+      },
+      {
+        "ref": "az3",
+        "sentido": "direita",
+        "n": 18,
+        "pct_critico": 11.1
+      },
+      {
+        "ref": "az4",
+        "sentido": "direita",
+        "n": 19,
+        "pct_critico": 21.1
+      },
+      {
+        "ref": "az1",
+        "sentido": "esquerda",
+        "n": 19,
+        "pct_critico": 0.0
+      },
+      {
+        "ref": "az2",
+        "sentido": "esquerda",
+        "n": 14,
+        "pct_critico": 21.4
+      },
+      {
+        "ref": "az3",
+        "sentido": "esquerda",
+        "n": 19,
+        "pct_critico": 52.6
+      },
+      {
+        "ref": "az4",
+        "sentido": "esquerda",
+        "n": 19,
+        "pct_critico": 5.3
+      },
+      {
+        "ref": "el1",
+        "sentido": "desce",
+        "n": 19,
+        "pct_critico": 63.2
+      },
+      {
+        "ref": "el2",
+        "sentido": "desce",
+        "n": 18,
+        "pct_critico": 5.6
+      },
+      {
+        "ref": "el3",
+        "sentido": "desce",
+        "n": 19,
+        "pct_critico": 57.9
+      },
+      {
+        "ref": "el4",
+        "sentido": "desce",
+        "n": 18,
+        "pct_critico": 16.7
+      },
+      {
+        "ref": "el1",
+        "sentido": "sobe",
+        "n": 19,
+        "pct_critico": 57.9
+      },
+      {
+        "ref": "el2",
+        "sentido": "sobe",
+        "n": 18,
+        "pct_critico": 33.3
+      },
+      {
+        "ref": "el3",
+        "sentido": "sobe",
+        "n": 19,
+        "pct_critico": 15.8
+      }
+    ]
+  },
+  "distancia_espectral_db": [
+    {
+      "motor": "el1",
+      "dentro_db": 0.94,
+      "outro_mais_parecido_db": 5.6
+    },
+    {
+      "motor": "el2",
+      "dentro_db": 0.76,
+      "outro_mais_parecido_db": 3.94
+    },
+    {
+      "motor": "el3",
+      "dentro_db": 0.84,
+      "outro_mais_parecido_db": 4.65
+    },
+    {
+      "motor": "el4",
+      "dentro_db": 0.64,
+      "outro_mais_parecido_db": 3.94
+    },
+    {
+      "motor": "az1",
+      "dentro_db": 0.67,
+      "outro_mais_parecido_db": 5.13
+    },
+    {
+      "motor": "az2",
+      "dentro_db": 0.7,
+      "outro_mais_parecido_db": 3.14
+    },
+    {
+      "motor": "az3",
+      "dentro_db": 0.66,
+      "outro_mais_parecido_db": 3.14
+    },
+    {
+      "motor": "az4",
+      "dentro_db": 0.61,
+      "outro_mais_parecido_db": 5.13
+    }
+  ],
+  "engrenagem_picos": [
+    {
+      "motor": "el1",
+      "alvo": "engrenamento-1X",
+      "f_hz": 182.18,
+      "db_acima_fundo": 7.72
+    },
+    {
+      "motor": "el1",
+      "alvo": "engrenamento",
+      "f_hz": 201.6,
+      "db_acima_fundo": 4.67
+    },
+    {
+      "motor": "el1",
+      "alvo": "engrenamento+1X",
+      "f_hz": 221.77,
+      "db_acima_fundo": 7.32
+    },
+    {
+      "motor": "el2",
+      "alvo": "engrenamento-1X",
+      "f_hz": 182.48,
+      "db_acima_fundo": 3.75
+    },
+    {
+      "motor": "el2",
+      "alvo": "engrenamento",
+      "f_hz": 202.33,
+      "db_acima_fundo": 2.11
+    },
+    {
+      "motor": "el2",
+      "alvo": "engrenamento+1X",
+      "f_hz": 222.94,
+      "db_acima_fundo": 9.71
+    },
+    {
+      "motor": "el3",
+      "alvo": "engrenamento-1X",
+      "f_hz": 182.12,
+      "db_acima_fundo": 1.99
+    },
+    {
+      "motor": "el3",
+      "alvo": "engrenamento",
+      "f_hz": 202.1,
+      "db_acima_fundo": 2.97
+    },
+    {
+      "motor": "el3",
+      "alvo": "engrenamento+1X",
+      "f_hz": 222.47,
+      "db_acima_fundo": 2.94
+    },
+    {
+      "motor": "el4",
+      "alvo": "engrenamento-1X",
+      "f_hz": 181.89,
+      "db_acima_fundo": 7.42
+    },
+    {
+      "motor": "el4",
+      "alvo": "engrenamento",
+      "f_hz": 201.87,
+      "db_acima_fundo": 6.74
+    },
+    {
+      "motor": "el4",
+      "alvo": "engrenamento+1X",
+      "f_hz": 222.23,
+      "db_acima_fundo": 5.52
+    },
+    {
+      "motor": "az1",
+      "alvo": "engrenamento-1X",
+      "f_hz": 182.69,
+      "db_acima_fundo": 0.84
+    },
+    {
+      "motor": "az1",
+      "alvo": "engrenamento",
+      "f_hz": 204.04,
+      "db_acima_fundo": 1.58
+    },
+    {
+      "motor": "az1",
+      "alvo": "engrenamento+1X",
+      "f_hz": 224.07,
+      "db_acima_fundo": 1.24
+    },
+    {
+      "motor": "az2",
+      "alvo": "engrenamento-1X",
+      "f_hz": 183.34,
+      "db_acima_fundo": 1.5
+    },
+    {
+      "motor": "az2",
+      "alvo": "engrenamento",
+      "f_hz": 202.06,
+      "db_acima_fundo": 5.29
+    },
+    {
+      "motor": "az2",
+      "alvo": "engrenamento+1X",
+      "f_hz": 222.3,
+      "db_acima_fundo": 2.19
+    },
+    {
+      "motor": "az3",
+      "alvo": "engrenamento-1X",
+      "f_hz": 184.01,
+      "db_acima_fundo": 1.41
+    },
+    {
+      "motor": "az3",
+      "alvo": "engrenamento",
+      "f_hz": 204.27,
+      "db_acima_fundo": 3.24
+    },
+    {
+      "motor": "az3",
+      "alvo": "engrenamento+1X",
+      "f_hz": 224.14,
+      "db_acima_fundo": 2.0
+    },
+    {
+      "motor": "az4",
+      "alvo": "engrenamento-1X",
+      "f_hz": 182.88,
+      "db_acima_fundo": 1.54
+    },
+    {
+      "motor": "az4",
+      "alvo": "engrenamento",
+      "f_hz": 202.18,
+      "db_acima_fundo": 1.76
+    },
+    {
+      "motor": "az4",
+      "alvo": "engrenamento+1X",
+      "f_hz": 222.62,
+      "db_acima_fundo": 1.34
+    }
+  ],
+  "envelope": {
+    "el1": {
+      "pico_3_4_hz": 3.370637918778406,
+      "banda_kurtograma_hz": [
+        120.0,
+        160.0
+      ]
+    },
+    "el2": {
+      "pico_3_4_hz": 3.368384673768631,
+      "banda_kurtograma_hz": [
+        40.0,
+        80.0
+      ]
+    },
+    "el3": {
+      "pico_3_4_hz": 3.373585721307289,
+      "banda_kurtograma_hz": [
+        60.0,
+        100.0
+      ]
+    },
+    "az1": {
+      "pico_3_4_hz": 3.7733746275581916,
+      "banda_kurtograma_hz": [
+        20.0,
+        60.0
+      ]
+    },
+    "az2": {
+      "pico_3_4_hz": 3.36473933852806,
+      "banda_kurtograma_hz": [
+        280.0,
+        320.0
+      ]
+    },
+    "az3": {
+      "pico_3_4_hz": 3.372791926336903,
+      "banda_kurtograma_hz": [
+        80.0,
+        120.0
+      ]
+    },
+    "az4": {
+      "pico_3_4_hz": 3.366739879215566,
+      "banda_kurtograma_hz": [
+        60.0,
+        100.0
+      ]
+    }
+  }
+}

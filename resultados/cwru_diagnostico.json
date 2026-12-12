@@ -1,0 +1,45 @@
+{
+  "programa": "validacao/cwru_diagnostico.py",
+  "base": "CWRU",
+  "estagio": "diagnostico",
+  "versoes": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2"
+  },
+  "janelas_avaliadas": 194,
+  "matriz": {
+    "normal": {
+      "normal": 13,
+      "rolamento_pista_externa": 0,
+      "rolamento_pista_interna": 1,
+      "rolamento_esfera": 0
+    },
+    "rolamento_pista_externa": {
+      "normal": 7,
+      "rolamento_pista_externa": 40,
+      "rolamento_pista_interna": 7,
+      "rolamento_esfera": 6
+    },
+    "rolamento_pista_interna": {
+      "normal": 4,
+      "rolamento_pista_externa": 2,
+      "rolamento_pista_interna": 45,
+      "rolamento_esfera": 9
+    },
+    "rolamento_esfera": {
+      "normal": 21,
+      "rolamento_pista_externa": 9,
+      "rolamento_pista_interna": 7,
+      "rolamento_esfera": 23
+    }
+  },
+  "acerto_por_classe": {
+    "normal": 92.85714285714286,
+    "rolamento_pista_externa": 66.66666666666667,
+    "rolamento_pista_interna": 75.0,
+    "rolamento_esfera": 38.333333333333336
+  },
+  "falhas_apontadas_como_falha": 82.22222222222223
+}

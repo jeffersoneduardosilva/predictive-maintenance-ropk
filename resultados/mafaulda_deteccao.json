@@ -1,0 +1,51 @@
+{
+  "programa": "validacao/mafaulda_deteccao.py",
+  "base": "MAFAULDA",
+  "estagio": "deteccao",
+  "versoes": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2"
+  },
+  "atributos": [
+    "log_rms_sobre_normal",
+    "log_1x_sobre_normal",
+    "log_2x1x_sobre_normal",
+    "axial_radial",
+    "curtose"
+  ],
+  "janelas_treino": 70,
+  "janelas_avaliadas": 880,
+  "limite_d2": 11.070497693516351,
+  "tecnicas": {
+    "Isolation Forest": {
+      "tpr": 34.125,
+      "fpr": 0.0,
+      "vp": 273,
+      "fn": 527,
+      "fp": 0,
+      "vn": 80
+    },
+    "Mahalanobis": {
+      "tpr": 89.25,
+      "fpr": 33.75,
+      "vp": 714,
+      "fn": 86,
+      "fp": 27,
+      "vn": 53
+    },
+    "Combinado": {
+      "tpr": 89.375,
+      "fpr": 33.75,
+      "vp": 715,
+      "fn": 85,
+      "fp": 27,
+      "vn": 53
+    }
+  },
+  "tpr_por_falha_combinado": {
+    "desalinhamento": 80.0,
+    "desbalanceamento": 98.75
+  }
+}

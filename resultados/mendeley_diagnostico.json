@@ -1,0 +1,45 @@
+{
+  "programa": "validacao/mendeley_diagnostico.py",
+  "base": "Mendeley",
+  "estagio": "diagnostico",
+  "versoes": {
+    "python": "3.11.17",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "scikit-learn": "1.4.2"
+  },
+  "janelas_avaliadas": 1050,
+  "matriz": {
+    "normal": {
+      "normal": 140,
+      "desbalanceamento": 0,
+      "desalinhamento": 0,
+      "folga": 10
+    },
+    "desbalanceamento": {
+      "normal": 0,
+      "desbalanceamento": 300,
+      "desalinhamento": 0,
+      "folga": 0
+    },
+    "desalinhamento": {
+      "normal": 170,
+      "desbalanceamento": 0,
+      "desalinhamento": 125,
+      "folga": 5
+    },
+    "folga": {
+      "normal": 0,
+      "desbalanceamento": 6,
+      "desalinhamento": 0,
+      "folga": 294
+    }
+  },
+  "acerto_por_classe": {
+    "normal": 93.33333333333333,
+    "desbalanceamento": 100.0,
+    "desalinhamento": 41.666666666666664,
+    "folga": 98.0
+  },
+  "falhas_apontadas_como_falha": 81.11111111111111
+}

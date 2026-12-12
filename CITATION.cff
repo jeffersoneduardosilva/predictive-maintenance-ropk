@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Se usar este codigo, cite o texto de qualificacao correspondente."
+title: "Manutencao preditiva dos motores do radiotelescopio do ROPK"
+type: software
+authors:
+  - given-names: Jefferson Eduardo
+    family-names: da Silva
+    affiliation: Universidade Presbiteriana Mackenzie
+repository-code: "https://github.com/jeffersoneduardosilva/predictive-maintenance-ropk"
+license: MIT
+keywords:
+  - predictive maintenance
+  - vibration analysis
+  - anomaly detection
+  - fault diagnosis
+  - radio telescope
