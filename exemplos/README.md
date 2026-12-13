@@ -54,3 +54,14 @@ python exemplos/exemplo_2_desbalanceamento.py
    tipo correto. É daí que vem o 100% da tabela de diagnóstico.
 
 ![Exemplo 2](exemplo_2_desbalanceamento.png)
+
+## 3. Os atributos de uma janela do ROPK
+
+```bash
+python exemplos/exemplo_3_atributos.py
+```
+
+Calcula os 22 atributos da primeira e da última janela da descida do el3, na coleta piloto, e confere pela fórmula os sete
+usados na coleta. Não é preciso baixar nada. A explicação de cada atributo está em [ATRIBUTOS.md](../ATRIBUTOS.md).
+
+![Exemplo 3](exemplo_3_atributos.png)

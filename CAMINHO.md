@@ -21,6 +21,17 @@ Para ver os passos com gráficos, em duas janelas reais, abra os [exemplos](exem
 Um arquivo de vibração é uma lista de leituras de aceleração, em *g*, a intervalos iguais. Ele é cortado em janelas: de
 0,5 a 2 s nas bases públicas, conforme a duração das gravações, e de 10 s no ROPK. Cada janela é avaliada sozinha.
 
+Filtros entram em três pontos, cada um com um motivo:
+
+| Onde | Filtro | Por que | Programa |
+|---|---|---|---|
+| Na aquisição | o do próprio ADXL345 | limita o sinal à metade da taxa de leitura configurada | dentro do sensor |
+| Nas bases gravadas em taxa maior | passa-baixa, antes de reduzir a taxa | sem ele, as frequências altas reapareceriam como baixas (*aliasing*) | `decimate_cascade`, em [`src/vibration_features.py`](src/vibration_features.py) |
+| No envelope | passa-banda, na faixa mais impulsiva | separa as batidas do rolamento da vibração do eixo | `envelope_spectrum`, em [`src/diagnose_faults.py`](src/diagnose_faults.py) |
+
+De cada eixo subtrai-se também a média, que é a gravidade. Nenhum outro filtro é aplicado ao sinal do ROPK: com o motor
+parado, o ruído fica entre 15 e 19 mg, contra 131 mg ou mais com ele girando, e a FFT já separa as frequências.
+
 <a name="2-perfil-da-maquina"></a>
 ## 2. Perfil da máquina
 
@@ -43,6 +54,8 @@ No ROPK, o perfil vem da documentação da antena e da coleta piloto:
 Uma janela de 10 s a 1.000 leituras por segundo tem dez mil leituras por eixo. Ela é resumida em 22 números: a
 intensidade (RMS), a presença de batidas (curtose, fator de crista), a energia em 1X, 2X, 3X e nas faixas de rolamento, e
 a direção da vibração. Cada base pública usa cinco deles, escolhidos conforme a falha que ela contém.
+
+A página [ATRIBUTOS.md](ATRIBUTOS.md) explica cada um: o que mede, a conta e o valor em duas janelas reais do ROPK.
 
 <a name="4-estagio-1-deteccao"></a>
 ## 4. Estágio 1: detecção

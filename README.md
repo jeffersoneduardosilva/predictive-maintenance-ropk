@@ -48,7 +48,8 @@ Os rótulos das bases públicas servem só para conferir o resultado. A lógica 
 ## Comece por aqui
 
 **[Do sinal ao resultado](CAMINHO.md)** acompanha o método passo a passo: o que cada regra mede, o limite, o programa e o
-resultado nas bases.
+resultado nas bases. **[Os atributos](ATRIBUTOS.md)** explica os 22 números que resumem cada janela, com a fórmula e um
+exemplo real.
 
 ### Exemplos
 
@@ -56,6 +57,7 @@ Cada exemplo segue **uma janela de sinal real**, do dado ao resultado, e imprime
 
 1. [Defeito na pista externa de um rolamento](exemplos/README.md#1-defeito-na-pista-externa-de-um-rolamento)
 2. [Desbalanceamento de um rotor](exemplos/README.md#2-desbalanceamento-de-um-rotor)
+3. [Os 22 atributos de uma janela do ROPK](exemplos/README.md#3-os-atributos-de-uma-janela-do-ropk), que roda sem baixar nada
 
 ## Resultados
 
@@ -107,7 +109,7 @@ exemplo 1.
 |---|---|
 | [`src/`](src) | O método: atributos, perfis físicos, Z-score entre motores, diagnóstico e avaliação |
 | [`validacao/`](validacao) | Um programa de detecção e um de diagnóstico por base pública |
-| [`exemplos/`](exemplos) | Dois defeitos, do dado ao resultado |
+| [`exemplos/`](exemplos) | Dois defeitos, do dado ao resultado, e os atributos de uma janela |
 | [`coleta_piloto/`](coleta_piloto) | Coleta de 14/11/2026 nos oito motores do ROPK: dados brutos, análise e figuras |
 | [`figuras/`](figuras) | Figuras do texto feitas com sinal das bases públicas |
 | [`firmware/`](firmware) | Nó de aquisição (ESP32 e ADXL345) |

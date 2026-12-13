@@ -24,7 +24,8 @@ Duas formas de escolher o normal:
 Os motores nao tem falha conhecida: nada aqui mede acerto. Mede-se quanto cada
 tecnica marca o proprio motor e se ela distingue um motor do outro.
 
-Gera figuras/coleta_tres_tecnicas e numeros_tres_tecnicas.json.
+Gera figuras/coleta_tres_tecnicas (normal: inicio), figuras/coleta_tres_tecnicas_alternado
+e numeros_tres_tecnicas.json.
 
 Uso: python coleta_piloto/tres_tecnicas.py
 """
@@ -40,8 +41,8 @@ from scipy.stats import chi2
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
 
-from analise_coleta import (ATRIBUTOS, DADOS, JAN2, JAN10, NOME_SENTIDO, SEMENTE, VEL_ANTENA, _AQUI,
-                            janelas, ler_coleta, salvar, tabela_janelas)
+from analise_coleta import (ATRIBUTOS, COR_FALHA, DADOS, JAN2, JAN10, NOME_SENTIDO, PASTAS, SEMENTE, SENTIDOS,
+                            VEL_ANTENA, _AQUI, janelas, ler_coleta, salvar, tabela_janelas)
 from diagnose_faults import agregar_baseline, diagnosticar_janela, extrair_indicadores_diagnostico
 from machine_profile import PERFIL_ROPK, ROPK_TOL_1X_VELOCIDADE_CONHECIDA, f_motor_ropk
 from zscore_motores import ZSCORE_ALERTA, aplicar_zscore_intermotores
@@ -70,6 +71,9 @@ def avaliar(F2, modo):
     n = F.groupby(["motor_id", "sentido"]).janela.transform("max") + 1
     F["treino"] = F.janela < n / 2 if modo == "inicio" else (F.janela // BLOCO) % 2 == 0
     cont = F[F.treino].groupby(["motor_id", "sentido"]).size()
+    for (m, s), k in cont.items():
+        if k < MIN_JANELAS:
+            print(f"fora da avaliacao: {m}, {s} ({k} janelas de treino)")
     F = F[[cont.get((m, s), 0) >= MIN_JANELAS for m, s in zip(F.motor_id, F.sentido)]].reset_index(drop=True)
     for t in TECNICAS:
         F[t] = False
@@ -163,29 +167,56 @@ def energia_por_faixa(dados, motor="el3", sentido="desce"):
             "parcela_do_aumento_pct": (100 * (depois - antes) / (depois - antes).sum()).round(1).tolist()}
 
 
-def figura(T):
-    fig, axes = plt.subplots(1, 2, figsize=(11, 6.4), sharey=True)
-    for ax, (modo, tit) in zip(axes, [("inicio", "(a) normal: a primeira metade da captura"),
-                                      ("alternado", "(b) normal: blocos alternados de 10 s")]):
-        tab = T[modo].groupby(["sentido", "motor_id"])[list(TECNICAS)].mean() * 100
-        ordem = [(s, m) for s in NOME_SENTIDO for m in sorted(T["inicio"].motor_id.unique()) if (s, m) in tab.index]
-        M = tab.loc[ordem].to_numpy(float)
-        ax.imshow(M, cmap="Blues", vmin=0, vmax=100, aspect="auto")
-        for i in range(M.shape[0]):
-            for j in range(M.shape[1]):
-                ax.text(j, i, f"{M[i, j]:.0f}", ha="center", va="center", fontsize=10,
-                        color="white" if M[i, j] > 55 else "black")
-        ax.set_xticks(range(len(TECNICAS)))
-        ax.set_xticklabels(TECNICAS.values(), fontsize=9)
-        ax.set_yticks(range(len(ordem)))
-        ax.set_yticklabels([f"{m}, {s}" for s, m in ordem])
-        for i in range(1, len(ordem)):
-            if ordem[i][0] != ordem[i - 1][0]:
-                ax.axhline(i - 0.5, color="white", lw=4)
-        ax.grid(False)
-        ax.set_title(tit, loc="left", fontsize=11)
-    fig.tight_layout(w_pad=2)
-    salvar(fig, "coleta_tres_tecnicas")
+# Colunas da figura, na ordem de leitura: as tres tecnicas do metodo e, por ultimo, o Z-score de um motor so.
+COLUNAS = [("z_grupo", "Z-score,\nquatro motores", "os outros motores\ndo eixo"),
+           ("if", "Isolation\nForest", "o normal\ndo grupo"),
+           ("mahalanobis", "Mahalanobis", "o normal do\npróprio motor"),
+           ("z_proprio", "Z-score,\num motor", "o normal do\npróprio motor")]
+CLASSES = [(10, "#e3edf7", "até 10%: perto do esperado"), (50, "#86b6dd", "de 11% a 50%"),
+           (100, "#1f4e79", "mais de 50%: a maioria das janelas")]
+
+
+def figura(te, nome):
+    """Uma linha por trecho (motor e sentido). Trecho sem janelas suficientes aparece como nao avaliado."""
+    tab = te.groupby(["sentido", "motor_id"])[list(TECNICAS)].mean() * 100
+    fig, ax = plt.subplots(figsize=(9.4, 7.9))
+    y, marcas = 0.0, []
+    for s, titulo in NOME_SENTIDO.items():
+        ax.text(0, y + 0.62, titulo, fontsize=11, weight="bold", va="center")
+        y += 1.0
+        for m in [k for k in PASTAS.values() if k.startswith("el" if s in SENTIDOS["elevacao"] else "az")]:
+            marcas.append((y + 0.5, m))
+            if (s, m) not in tab.index:
+                ax.add_patch(plt.Rectangle((0.02, y + 0.04), 3.96, 0.92, fc="white", ec="#b5b5b5", hatch="////", lw=0))
+                ax.text(2, y + 0.5, "não avaliado: o sensor girou nesse trecho", ha="center", va="center", fontsize=10,
+                        bbox=dict(fc="white", ec="none", pad=2))
+            else:
+                for c, (t, _, _) in enumerate(COLUNAS):
+                    v = tab.loc[(s, m), t]
+                    cor = next(h for lim, h, _ in CLASSES if round(v) <= lim)
+                    ax.add_patch(plt.Rectangle((c + 0.02, y + 0.04), 0.96, 0.92, fc=cor, ec="none"))
+                    ax.text(c + 0.5, y + 0.5, f"{v:.0f}%", ha="center", va="center", fontsize=11,
+                            color="white" if cor == CLASSES[-1][1] else "black")
+                if (tab.loc[(s, m)] > 50).all():
+                    ax.add_patch(plt.Rectangle((-0.01, y), 4.02, 1.0, fc="none", ec=COR_FALHA, lw=2.5, zorder=5))
+                    ax.text(4.08, y + 0.5, "alto nas\nquatro colunas", color=COR_FALHA, weight="bold", fontsize=10, va="center")
+            y += 1.0
+        y += 0.15
+    for c, (_, tec, ref) in enumerate(COLUNAS):
+        ax.text(c + 0.5, -1.75, tec, ha="center", va="center", fontsize=11, weight="bold")
+        ax.text(c + 0.5, -0.45, ref, ha="center", va="center", fontsize=9, color="#444444")
+    ax.text(-0.06, -0.45, "compara com:", ha="right", va="center", fontsize=9, color="#444444")
+    ax.set_yticks([v for v, _ in marcas])
+    ax.set_yticklabels([m for _, m in marcas], fontsize=11)
+    ax.set_xticks([])
+    ax.tick_params(length=0)
+    ax.grid(False)
+    ax.spines[:].set_visible(False)
+    ax.set_xlim(-0.02, 4.75)
+    ax.set_ylim(y, -2.4)
+    ax.legend([plt.Rectangle((0, 0), 1, 1, fc=h) for _, h, _ in CLASSES], [r for _, _, r in CLASSES], ncol=3,
+              frameon=False, loc="upper center", bbox_to_anchor=(0.42, 0.01), fontsize=10)
+    salvar(fig, nome)
 
 
 def resumo(te, cruz):
@@ -193,6 +224,8 @@ def resumo(te, cruz):
            "pct": {t: round(100 * float(te[t].mean()), 1) for t in TECNICAS},
            "pct_sem_el3_descida": {t: round(100 * float(
                te[~((te.motor_id == "el3") & (te.sentido == "desce"))][t].mean()), 1) for t in TECNICAS},
+           "pct_el3_descida": {t: round(100 * float(
+               te[(te.motor_id == "el3") & (te.sentido == "desce")][t].mean()), 1) for t in TECNICAS},
            "por_motor_sentido": [], "outro_motor": {}}
     for (s, m), g in te.groupby(["sentido", "motor_id"]):
         out["por_motor_sentido"].append(dict(sentido=s, motor=m, n=len(g), mudanca_mediana=round(float(g.mudanca.median()), 3),
@@ -224,7 +257,8 @@ def main():
                            "rolamento_sobre_normal_min_max": [round(float(v), 2) for v in (E2.rolamento_sobre_normal.min(), E2.rolamento_sobre_normal.max())],
                            "envelope_rolamento_sobre_normal_min_max": [round(float(v), 2) for v in (E2.envelope_rolamento_sobre_normal.min(), E2.envelope_rolamento_sobre_normal.max())],
                            "el3_descida": E2[(E2.motor == "el3") & (E2.sentido == "desce")].round(3).to_dict("records")}
-    figura(T)
+    figura(T["inicio"], "coleta_tres_tecnicas")
+    figura(T["alternado"], "coleta_tres_tecnicas_alternado")
     with open(os.path.join(_AQUI, "numeros_tres_tecnicas.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(numeros, fh, indent=2, ensure_ascii=False)
         fh.write("\n")

@@ -51,18 +51,29 @@ Parte das janelas de teste (2 s) que cada técnica marcou. Os motores não têm 
 e o valor de comparação é cerca de 5%, o esperado em dados normais. Programa:
 [coleta_piloto/tres_tecnicas.py](coleta_piloto/tres_tecnicas.py).
 
-| Normal usado | Janelas | Z-score, um motor | Z-score, quatro motores | Isolation Forest | Mahalanobis |
-|---|---|---|---|---|---|
-| Primeira metade da captura | 276 | 22,8% | 9,1% | 9,8% | 35,1% |
-| idem, sem a descida do el3 | 257 | 19,5% | 4,3% | 5,8% | 33,5% |
-| Blocos alternados de 10 s | 264 | 12,1% | 6,4% | 7,6% | 11,4% |
-| idem, sem a descida do el3 | 245 | 11,0% | 3,7% | 6,9% | 11,0% |
+| Técnica | Normal: 1ª metade, descida do el3 | idem, outros 14 trechos | Normal: blocos alternados, descida do el3 | idem, outros 14 trechos |
+|---|---|---|---|---|
+| Janelas testadas | 19 | 257 | 19 | 245 |
+| Z-score, quatro motores | 73,7% | 4,3% | 42,1% | 3,7% |
+| Isolation Forest | 63,2% | 5,8% | 15,8% | 6,9% |
+| Mahalanobis | 57,9% | 33,5% | 15,8% | 11,0% |
+| Z-score, um motor | 68,4% | 19,5% | 26,3% | 11,0% |
+
+**Como ler.** Cada número é a parte das janelas marcadas como fora do normal. Quanto maior a distância entre a descida do
+el3 e os outros trechos, mais claro é o destaque do el3. Um trecho é um motor em um sentido do movimento; a subida do el4
+não foi avaliada, porque o sensor girou.
+
+Por motor e sentido, com o normal na primeira metade da captura (com os blocos alternados:
+[figura](coleta_piloto/figuras/coleta_tres_tecnicas_alternado.png)):
+
+![Janelas marcadas por técnica, motor e sentido](coleta_piloto/figuras/coleta_tres_tecnicas.png)
 
 ## Do texto ao programa
 
 | Tabela ou figura do texto | Onde está no repositório |
 |---|---|
 | Perfis físicos usados no trabalho | [src/machine_profile.py](src/machine_profile.py) |
+| Atributos de cada janela | explicação em [ATRIBUTOS.md](ATRIBUTOS.md); programas em [src/vibration_features.py](src/vibration_features.py) e [exemplos/exemplo_3_atributos.py](exemplos/exemplo_3_atributos.py) |
 | Regras do Estágio 2 | explicação em [CAMINHO.md](CAMINHO.md#5-estagio-2-diagnostico); programa em [src/diagnose_faults.py](src/diagnose_faults.py) |
 | Detecção nas bases públicas | `validacao/*_deteccao.py` |
 | Diagnóstico nas bases públicas | `validacao/*_diagnostico.py` |

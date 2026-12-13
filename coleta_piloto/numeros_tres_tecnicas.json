@@ -29,6 +29,12 @@
       "if": 5.8,
       "mahalanobis": 33.5
     },
+    "pct_el3_descida": {
+      "z_proprio": 68.4,
+      "z_grupo": 73.7,
+      "if": 63.2,
+      "mahalanobis": 57.9
+    },
     "por_motor_sentido": [
       {
         "sentido": "desce",
@@ -215,6 +221,12 @@
       "z_grupo": 3.7,
       "if": 6.9,
       "mahalanobis": 11.0
+    },
+    "pct_el3_descida": {
+      "z_proprio": 26.3,
+      "z_grupo": 42.1,
+      "if": 15.8,
+      "mahalanobis": 15.8
     },
     "por_motor_sentido": [
       {
