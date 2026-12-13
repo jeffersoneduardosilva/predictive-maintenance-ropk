@@ -392,6 +392,11 @@ def fig_zscore(Z):
                 ax.axhline(-lv, color=c, ls="--", lw=0.9)
             if row == 1:
                 ax.axvspan(0.6, 3.4, color="#eeeeee", zorder=0)
+            if row == 1 and s == "desce":
+                alvo = sub[sub.motor_id == "el3"].dropna(subset=[campo]).iloc[-1]
+                ax.annotate("el3 se afasta\ndo grupo", xy=(alvo.janela + 0.85, alvo[campo]), xytext=(0.8, alvo[campo] - 0.2),
+                            fontsize=10, color=COR_FALHA, weight="bold", va="center",
+                            arrowprops=dict(arrowstyle="->", color=COR_FALHA, lw=1.6))
             ax.set_title(f"{NOME_SENTIDO[s]}\n{tit}" if row == 0 else tit, fontsize=10, loc="left")
             if col == 0:
                 ax.set_ylabel("Z")

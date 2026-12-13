@@ -41,8 +41,8 @@ class PerfilMaquina:
     #   formato: {classe: (freq_centro, banda_lo, banda_hi)}
     #   chaves esperadas: "pista_externa" (BPFO), "pista_interna" (BPFI),
     #                     "esfera" (BSF)
-    # A banda pode ser larga e assimetrica quando a frequencia e so uma
-    # estimativa (ROPK: rolamento real desconhecido) ou estreita quando o
+    # A banda pode ser larga e assimetrica quando se usa a faixa tipica
+    # (ROPK) ou estreita quando o
     # rolamento e conhecido (CWRU: SKF 6205-2RS). O centro alimenta o envelope
     # (frequencia-alvo); a banda [lo, hi] alimenta a energia bruta.
     bearing_bands: Optional[dict] = None
@@ -136,8 +136,10 @@ def frequencias_trem_ropk(velocidade_antena_graus_s: float) -> dict:
 # rotacao nominal da placa) e e a referencia em que as bandas abaixo estao
 # escritas. Para outra velocidade, passe f_rot=f_motor_ropk(v) ao extrator
 # (diagnose_faults.extrair_indicadores_diagnostico): as bandas escalam com ele.
-# O modelo do rolamento ainda nao foi identificado; a faixa de 160 a 215 Hz e
-# uma estimativa larga, a confirmar.
+# A faixa do rolamento (160 a 215 Hz a 50 Hz) e a regiao tipica da batida na
+# pista externa em rolamentos de esferas, larga porque o modelo nao consta da
+# documentacao. O que a regra compara e a energia nessa faixa com o normal do
+# proprio motor, medido na coleta piloto.
 PERFIL_ROPK = PerfilMaquina(
     nome="ROPK",
     fs=1000,

@@ -45,7 +45,12 @@ Os rótulos das bases públicas servem só para conferir o resultado. A lógica 
 é o **perfil físico** da máquina (rotação, rolamento, eixos do sensor), em
 [`src/machine_profile.py`](src/machine_profile.py).
 
-## Comece pelos exemplos
+## Comece por aqui
+
+**[Do sinal ao resultado](CAMINHO.md)** acompanha o método passo a passo: o que cada regra mede, o limite, o programa e o
+resultado nas bases.
+
+### Exemplos
 
 Cada exemplo segue **uma janela de sinal real**, do dado ao resultado, e imprime cada passo:
 
@@ -88,7 +93,8 @@ python validacao/rodar_todas.py           # ou só uma base: rodar_todas.py cwru
 A coleta do ROPK já está no repositório e roda sem baixar nada:
 
 ```bash
-python coleta_piloto/analise_coleta.py
+python coleta_piloto/analise_coleta.py    # espectro, RMS e Z-score entre motores
+python coleta_piloto/tres_tecnicas.py     # as três técnicas do Estágio 1 e as regras do Estágio 2
 ```
 
 Para a validação e os exemplos, baixe as bases públicas conforme [`dados/README.md`](dados/README.md). Elas pertencem a terceiros e não são
@@ -110,8 +116,9 @@ exemplo 1.
 
 ## Limites
 
-- O **Z-score entre motores** não é avaliado nas bases públicas: a técnica compara máquinas irmãs fazendo o
-  mesmo trabalho, e nenhuma das cinco tem esse dado. Ele é aplicado na coleta piloto do ROPK.
+- O **Z-score entre motores** compara máquinas irmãs fazendo o mesmo trabalho, e nenhuma das cinco bases públicas
+  tem esse dado. Nelas, ele é calculado com um grupo de uma máquina só, contra o normal da própria máquina. A forma
+  com quatro motores é aplicada na coleta piloto do ROPK.
 - A coleta piloto não tem falha conhecida nem inspeção que sirva de rótulo. Ela mostra o comportamento dos motores,
   e **não mede acerto** de detecção.
 - O desalinhamento é reconhecido só em parte, e o dano real inicial de rolamento (Paderborn) é o caso mais difícil.

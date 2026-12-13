@@ -4,8 +4,8 @@ falha, que a janela nao e normal?
 
 Janelas de 0,5 s, para ter janelas saudaveis em numero suficiente para o
 treino. As saudaveis das quatro cargas sao reunidas: metade treina, metade mede
-o alarme falso. O Z-score entre motores nao se aplica, porque a bancada tem uma
-maquina so.
+o alarme falso. A bancada tem uma maquina so, entao o Z-score compara cada janela
+com o normal da propria maquina, e nao com outros motores.
 
 Uso: python validacao/cwru_deteccao.py
 """

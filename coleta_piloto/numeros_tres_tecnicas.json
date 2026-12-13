@@ -1,0 +1,507 @@
+{
+  "janela_s": 2.0,
+  "atributos": [
+    "rms",
+    "kurtosis",
+    "crest_factor",
+    "spectral_centroid",
+    "rms_x",
+    "rms_y",
+    "rms_z"
+  ],
+  "inicio": {
+    "janelas_testadas": 276,
+    "marcadas": {
+      "z_proprio": 63,
+      "z_grupo": 25,
+      "if": 27,
+      "mahalanobis": 97
+    },
+    "pct": {
+      "z_proprio": 22.8,
+      "z_grupo": 9.1,
+      "if": 9.8,
+      "mahalanobis": 35.1
+    },
+    "pct_sem_el3_descida": {
+      "z_proprio": 19.5,
+      "z_grupo": 4.3,
+      "if": 5.8,
+      "mahalanobis": 33.5
+    },
+    "por_motor_sentido": [
+      {
+        "sentido": "desce",
+        "motor": "el1",
+        "n": 19,
+        "mudanca_mediana": -0.002,
+        "z_proprio": 0.0,
+        "z_grupo": 5.3,
+        "if": 31.6,
+        "mahalanobis": 68.4
+      },
+      {
+        "sentido": "desce",
+        "motor": "el2",
+        "n": 18,
+        "mudanca_mediana": -0.023,
+        "z_proprio": 22.2,
+        "z_grupo": 11.1,
+        "if": 0.0,
+        "mahalanobis": 27.8
+      },
+      {
+        "sentido": "desce",
+        "motor": "el3",
+        "n": 19,
+        "mudanca_mediana": 0.176,
+        "z_proprio": 68.4,
+        "z_grupo": 73.7,
+        "if": 63.2,
+        "mahalanobis": 57.9
+      },
+      {
+        "sentido": "desce",
+        "motor": "el4",
+        "n": 18,
+        "mudanca_mediana": 0.019,
+        "z_proprio": 44.4,
+        "z_grupo": 0.0,
+        "if": 5.6,
+        "mahalanobis": 27.8
+      },
+      {
+        "sentido": "direita",
+        "motor": "az1",
+        "n": 19,
+        "mudanca_mediana": 0.001,
+        "z_proprio": 52.6,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 5.3
+      },
+      {
+        "sentido": "direita",
+        "motor": "az2",
+        "n": 19,
+        "mudanca_mediana": 0.008,
+        "z_proprio": 63.2,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 21.1
+      },
+      {
+        "sentido": "direita",
+        "motor": "az3",
+        "n": 18,
+        "mudanca_mediana": -0.043,
+        "z_proprio": 0.0,
+        "z_grupo": 11.1,
+        "if": 0.0,
+        "mahalanobis": 22.2
+      },
+      {
+        "sentido": "direita",
+        "motor": "az4",
+        "n": 19,
+        "mudanca_mediana": 0.028,
+        "z_proprio": 15.8,
+        "z_grupo": 5.3,
+        "if": 0.0,
+        "mahalanobis": 31.6
+      },
+      {
+        "sentido": "esquerda",
+        "motor": "az1",
+        "n": 19,
+        "mudanca_mediana": 0.035,
+        "z_proprio": 0.0,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 0.0
+      },
+      {
+        "sentido": "esquerda",
+        "motor": "az2",
+        "n": 14,
+        "mudanca_mediana": 0.009,
+        "z_proprio": 14.3,
+        "z_grupo": 14.3,
+        "if": 21.4,
+        "mahalanobis": 28.6
+      },
+      {
+        "sentido": "esquerda",
+        "motor": "az3",
+        "n": 19,
+        "mudanca_mediana": 0.022,
+        "z_proprio": 26.3,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 63.2
+      },
+      {
+        "sentido": "esquerda",
+        "motor": "az4",
+        "n": 19,
+        "mudanca_mediana": -0.001,
+        "z_proprio": 5.3,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 26.3
+      },
+      {
+        "sentido": "sobe",
+        "motor": "el1",
+        "n": 19,
+        "mudanca_mediana": -0.006,
+        "z_proprio": 5.3,
+        "z_grupo": 5.3,
+        "if": 15.8,
+        "mahalanobis": 68.4
+      },
+      {
+        "sentido": "sobe",
+        "motor": "el2",
+        "n": 18,
+        "mudanca_mediana": 0.037,
+        "z_proprio": 5.6,
+        "z_grupo": 11.1,
+        "if": 0.0,
+        "mahalanobis": 50.0
+      },
+      {
+        "sentido": "sobe",
+        "motor": "el3",
+        "n": 19,
+        "mudanca_mediana": -0.004,
+        "z_proprio": 15.8,
+        "z_grupo": 0.0,
+        "if": 10.5,
+        "mahalanobis": 26.3
+      }
+    ],
+    "outro_motor": {
+      "z_proprio": {
+        "janelas": 772,
+        "marcadas": 662,
+        "pct": 85.8,
+        "pct_minimo_por_par": 0.0
+      },
+      "mahalanobis": {
+        "janelas": 772,
+        "marcadas": 772,
+        "pct": 100.0,
+        "pct_minimo_por_par": 100.0
+      }
+    }
+  },
+  "alternado": {
+    "janelas_testadas": 264,
+    "marcadas": {
+      "z_proprio": 32,
+      "z_grupo": 17,
+      "if": 20,
+      "mahalanobis": 30
+    },
+    "pct": {
+      "z_proprio": 12.1,
+      "z_grupo": 6.4,
+      "if": 7.6,
+      "mahalanobis": 11.4
+    },
+    "pct_sem_el3_descida": {
+      "z_proprio": 11.0,
+      "z_grupo": 3.7,
+      "if": 6.9,
+      "mahalanobis": 11.0
+    },
+    "por_motor_sentido": [
+      {
+        "sentido": "desce",
+        "motor": "el1",
+        "n": 18,
+        "mudanca_mediana": -0.01,
+        "z_proprio": 5.6,
+        "z_grupo": 5.6,
+        "if": 0.0,
+        "mahalanobis": 0.0
+      },
+      {
+        "sentido": "desce",
+        "motor": "el2",
+        "n": 17,
+        "mudanca_mediana": -0.01,
+        "z_proprio": 5.9,
+        "z_grupo": 5.9,
+        "if": 0.0,
+        "mahalanobis": 0.0
+      },
+      {
+        "sentido": "desce",
+        "motor": "el3",
+        "n": 19,
+        "mudanca_mediana": 0.065,
+        "z_proprio": 26.3,
+        "z_grupo": 42.1,
+        "if": 15.8,
+        "mahalanobis": 15.8
+      },
+      {
+        "sentido": "desce",
+        "motor": "el4",
+        "n": 17,
+        "mudanca_mediana": 0.005,
+        "z_proprio": 23.5,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 11.8
+      },
+      {
+        "sentido": "direita",
+        "motor": "az1",
+        "n": 18,
+        "mudanca_mediana": -0.001,
+        "z_proprio": 0.0,
+        "z_grupo": 0.0,
+        "if": 22.2,
+        "mahalanobis": 0.0
+      },
+      {
+        "sentido": "direita",
+        "motor": "az2",
+        "n": 17,
+        "mudanca_mediana": 0.02,
+        "z_proprio": 29.4,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 23.5
+      },
+      {
+        "sentido": "direita",
+        "motor": "az3",
+        "n": 16,
+        "mudanca_mediana": -0.049,
+        "z_proprio": 0.0,
+        "z_grupo": 12.5,
+        "if": 6.2,
+        "mahalanobis": 12.5
+      },
+      {
+        "sentido": "direita",
+        "motor": "az4",
+        "n": 18,
+        "mudanca_mediana": 0.0,
+        "z_proprio": 5.6,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 5.6
+      },
+      {
+        "sentido": "esquerda",
+        "motor": "az1",
+        "n": 18,
+        "mudanca_mediana": 0.003,
+        "z_proprio": 5.6,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 22.2
+      },
+      {
+        "sentido": "esquerda",
+        "motor": "az2",
+        "n": 15,
+        "mudanca_mediana": -0.039,
+        "z_proprio": 26.7,
+        "z_grupo": 33.3,
+        "if": 40.0,
+        "mahalanobis": 33.3
+      },
+      {
+        "sentido": "esquerda",
+        "motor": "az3",
+        "n": 18,
+        "mudanca_mediana": 0.014,
+        "z_proprio": 5.6,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 5.6
+      },
+      {
+        "sentido": "esquerda",
+        "motor": "az4",
+        "n": 18,
+        "mudanca_mediana": 0.003,
+        "z_proprio": 0.0,
+        "z_grupo": 0.0,
+        "if": 0.0,
+        "mahalanobis": 11.1
+      },
+      {
+        "sentido": "sobe",
+        "motor": "el1",
+        "n": 19,
+        "mudanca_mediana": 0.008,
+        "z_proprio": 42.1,
+        "z_grupo": 0.0,
+        "if": 5.3,
+        "mahalanobis": 15.8
+      },
+      {
+        "sentido": "sobe",
+        "motor": "el2",
+        "n": 17,
+        "mudanca_mediana": 0.028,
+        "z_proprio": 0.0,
+        "z_grupo": 0.0,
+        "if": 5.9,
+        "mahalanobis": 5.9
+      },
+      {
+        "sentido": "sobe",
+        "motor": "el3",
+        "n": 19,
+        "mudanca_mediana": 0.002,
+        "z_proprio": 5.3,
+        "z_grupo": 0.0,
+        "if": 21.1,
+        "mahalanobis": 10.5
+      }
+    ],
+    "outro_motor": {
+      "z_proprio": {
+        "janelas": 737,
+        "marcadas": 634,
+        "pct": 86.0,
+        "pct_minimo_por_par": 0.0
+      },
+      "mahalanobis": {
+        "janelas": 737,
+        "marcadas": 737,
+        "pct": 100.0,
+        "pct_minimo_por_par": 100.0
+      }
+    }
+  },
+  "el3_descida_por_faixa": {
+    "faixas_hz": [
+      [
+        2,
+        60
+      ],
+      [
+        60,
+        160
+      ],
+      [
+        160,
+        245
+      ],
+      [
+        245,
+        390
+      ]
+    ],
+    "amplitude_depois_sobre_antes": [
+      1.075,
+      1.081,
+      1.136,
+      1.299
+    ],
+    "parcela_do_aumento_pct": [
+      1.2,
+      3.6,
+      9.5,
+      85.7
+    ]
+  },
+  "estagio2": {
+    "janelas": 60,
+    "falha_provavel": {
+      "folga_mecanica": 40,
+      "indeterminado": 20
+    },
+    "sub1x_sobre_normal_min_max": [
+      0.7,
+      1.47
+    ],
+    "b1x_sobre_normal_min_max": [
+      0.75,
+      1.4
+    ],
+    "b2x1x_sobre_normal_min_max": [
+      0.68,
+      1.51
+    ],
+    "rolamento_sobre_normal_min_max": [
+      0.87,
+      1.13
+    ],
+    "envelope_rolamento_sobre_normal_min_max": [
+      0.31,
+      1.99
+    ],
+    "el3_descida": [
+      {
+        "motor": "el3",
+        "sentido": "desce",
+        "janela": 4,
+        "falha_provavel": "folga_mecanica",
+        "criterio": "energia sub-harmonica/1X=1.01 (limiar 0.5)",
+        "rms_sobre_normal": 0.949,
+        "b1x_sobre_normal": 0.921,
+        "b2x1x_sobre_normal": 0.935,
+        "sub_sobre_1x": 1.012,
+        "sub1x_sobre_normal": 1.149,
+        "harmonicos_sobre_1x": 2.645,
+        "rolamento_sobre_normal": 0.946,
+        "envelope_rolamento_sobre_normal": 0.99
+      },
+      {
+        "motor": "el3",
+        "sentido": "desce",
+        "janela": 5,
+        "falha_provavel": "folga_mecanica",
+        "criterio": "energia sub-harmonica/1X=0.88 (limiar 0.5)",
+        "rms_sobre_normal": 0.996,
+        "b1x_sobre_normal": 1.083,
+        "b2x1x_sobre_normal": 0.729,
+        "sub_sobre_1x": 0.881,
+        "sub1x_sobre_normal": 1.001,
+        "harmonicos_sobre_1x": 2.29,
+        "rolamento_sobre_normal": 1.006,
+        "envelope_rolamento_sobre_normal": 1.215
+      },
+      {
+        "motor": "el3",
+        "sentido": "desce",
+        "janela": 6,
+        "falha_provavel": "folga_mecanica",
+        "criterio": "energia sub-harmonica/1X=0.89 (limiar 0.5)",
+        "rms_sobre_normal": 1.187,
+        "b1x_sobre_normal": 1.15,
+        "b2x1x_sobre_normal": 0.825,
+        "sub_sobre_1x": 0.887,
+        "sub1x_sobre_normal": 1.008,
+        "harmonicos_sobre_1x": 2.294,
+        "rolamento_sobre_normal": 1.061,
+        "envelope_rolamento_sobre_normal": 1.158
+      },
+      {
+        "motor": "el3",
+        "sentido": "desce",
+        "janela": 7,
+        "falha_provavel": "folga_mecanica",
+        "criterio": "energia sub-harmonica/1X=1.06 (limiar 0.5)",
+        "rms_sobre_normal": 1.244,
+        "b1x_sobre_normal": 1.036,
+        "b2x1x_sobre_normal": 0.924,
+        "sub_sobre_1x": 1.064,
+        "sub1x_sobre_normal": 1.209,
+        "harmonicos_sobre_1x": 2.762,
+        "rolamento_sobre_normal": 1.134,
+        "envelope_rolamento_sobre_normal": 1.41
+      }
+    ]
+  }
+}

@@ -8,10 +8,13 @@ do motor: 106 janelas de 10 s com o motor girando.
 | [`dados/`](dados) | Dados brutos: 29 arquivos, 5,15 milhões de leituras úteis |
 | [`analise_coleta.py`](analise_coleta.py) | Do sinal bruto aos números e figuras do texto |
 | [`numeros_coleta.json`](numeros_coleta.json) | Todos os números calculados |
+| [`tres_tecnicas.py`](tres_tecnicas.py) | As três técnicas do Estágio 1 e as regras do Estágio 2 nas mesmas janelas |
+| [`numeros_tres_tecnicas.json`](numeros_tres_tecnicas.json) | Números dessa avaliação, por motor e sentido |
 | [`figuras/`](figuras) | Espectro, RMS, Z-score entre motores, Isolation Forest, Mahalanobis e envelope |
 
 ```bash
 python coleta_piloto/analise_coleta.py
+python coleta_piloto/tres_tecnicas.py
 ```
 
 ## Os dados

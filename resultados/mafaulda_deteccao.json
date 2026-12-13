@@ -19,6 +19,14 @@
   "janelas_avaliadas": 880,
   "limite_d2": 11.070497693516351,
   "tecnicas": {
+    "Z-score (uma maquina)": {
+      "tpr": 54.625,
+      "fpr": 31.25,
+      "vp": 437,
+      "fn": 363,
+      "fp": 25,
+      "vn": 55
+    },
     "Isolation Forest": {
       "tpr": 34.125,
       "fpr": 0.0,
@@ -42,6 +50,14 @@
       "fn": 85,
       "fp": 27,
       "vn": 53
+    },
+    "Combinado das tres": {
+      "tpr": 90.375,
+      "fpr": 42.5,
+      "vp": 723,
+      "fn": 77,
+      "fp": 34,
+      "vn": 46
     }
   },
   "tpr_por_falha_combinado": {

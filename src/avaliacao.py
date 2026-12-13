@@ -20,6 +20,8 @@ from scipy.stats import chi2
 from sklearn.ensemble import IsolationForest
 from sklearn.preprocessing import StandardScaler
 
+from zscore_motores import ZSCORE_ALERTA
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.environ.get("ROPK_DADOS") or os.path.join(RAIZ, "dados")
 RESULTADOS = os.path.join(RAIZ, "resultados")
@@ -41,6 +43,15 @@ def mahalanobis_d2(X, mu, Sigma_inv):
     return np.einsum("ij,jk,ik->i", diff, Sigma_inv, diff)
 
 
+def zscore_uma_maquina(rms_treino, rms):
+    """
+    Z-score robusto com um grupo de uma maquina so: sem outras maquinas para
+    comparar, a referencia e o proprio normal, com mediana e MAD do treino.
+    """
+    centro = np.median(rms_treino)
+    return (np.asarray(rms) - centro) / (1.4826 * np.median(np.abs(rms_treino - centro)))
+
+
 def _taxas(pred, y):
     vp, fn = int(np.sum(pred & y)), int(np.sum(~pred & y))
     fp, vn = int(np.sum(pred & ~y)), int(np.sum(~pred & ~y))
@@ -55,6 +66,11 @@ def avaliar_deteccao(X_treino, X_aval, classes_aval, atributos):
     saudaveis (X_treino) e mede o acerto em X_aval, que tem janelas saudaveis
     guardadas fora do treino e janelas com falha.
 
+    As bases publicas tem uma maquina so. O Z-score entra entao com um grupo de
+    uma maquina, que se compara com o proprio normal; usa o primeiro atributo
+    (RMS) e o limite de alerta, |Z| >= 2. "Combinado" reune as duas tecnicas
+    treinadas; "Combinado das tres" inclui o Z-score.
+
     O rotulo (classes_aval) so e usado aqui, para conferir o resultado.
     """
     X_treino, X_aval = np.asarray(X_treino, dtype=float), np.asarray(X_aval, dtype=float)
@@ -68,9 +84,11 @@ def avaliar_deteccao(X_treino, X_aval, classes_aval, atributos):
 
     por_if = iso.predict(escala.transform(X_aval)) == -1
     por_maha = mahalanobis_d2(X_aval, mu, Sigma_inv) >= limite
+    por_z = np.abs(zscore_uma_maquina(X_treino[:, 0], X_aval[:, 0])) >= ZSCORE_ALERTA
     combinado = por_if | por_maha
 
-    tecnicas = {"Isolation Forest": por_if, "Mahalanobis": por_maha, "Combinado": combinado}
+    tecnicas = {"Z-score (uma maquina)": por_z, "Isolation Forest": por_if, "Mahalanobis": por_maha,
+                "Combinado": combinado, "Combinado das tres": combinado | por_z}
     res = {"atributos": list(atributos), "janelas_treino": len(X_treino), "janelas_avaliadas": len(X_aval),
            "limite_d2": limite, "tecnicas": {n: _taxas(p, y) for n, p in tecnicas.items()},
            "tpr_por_falha_combinado": {}}
@@ -78,7 +96,7 @@ def avaliar_deteccao(X_treino, X_aval, classes_aval, atributos):
     print(f"\n{len(X_treino)} janelas saudaveis no treino | {len(X_aval)} avaliadas "
           f"({int((~y).sum())} saudaveis, {int(y.sum())} com falha)")
     for nome, r in res["tecnicas"].items():
-        print(f"  {nome:<18} TPR {r['tpr']:5.1f}%   FPR {r['fpr']:5.1f}%   "
+        print(f"  {nome:<22} TPR {r['tpr']:5.1f}%   FPR {r['fpr']:5.1f}%   "
               f"(VP {r['vp']}, FN {r['fn']}, FP {r['fp']}, VN {r['vn']})")
     print("Deteccao por tipo de falha (combinado):")
     for c in sorted(set(classes_aval) - {"normal"}):
