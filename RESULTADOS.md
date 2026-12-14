@@ -57,7 +57,11 @@ e o valor de comparação é cerca de 5%, o esperado em dados normais. Programa:
 | Z-score, quatro motores | 73,7% | 4,3% | 42,1% | 3,7% |
 | Isolation Forest | 63,2% | 5,8% | 15,8% | 6,9% |
 | Mahalanobis | 57,9% | 33,5% | 15,8% | 11,0% |
-| Z-score, um motor | 68,4% | 19,5% | 26,3% | 11,0% |
+| Z-score, um motor (só para comparação) | 68,4% | 19,5% | 26,3% | 11,0% |
+
+As três primeiras são as técnicas do método. O Z-score de um motor entra só para comparação e não é o mesmo que Mahalanobis: os dois
+comparam o motor com o seu próprio normal, mas o Z-score olha só o RMS (a intensidade), e Mahalanobis olha sete atributos em
+conjunto (o jeito de vibrar).
 
 **Como ler.** Cada número é a parte das janelas marcadas como fora do normal. Quanto maior a distância entre a descida do
 el3 e os outros trechos, mais claro é o destaque do el3. Um trecho é um motor em um sentido do movimento; a subida do el4

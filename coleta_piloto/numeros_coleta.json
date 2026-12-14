@@ -578,55 +578,215 @@
       "db_acima_fundo": 1.34
     }
   ],
+  "engrenagem_picos_segundo_movimento": [
+    {
+      "motor": "el1",
+      "alvo": "engrenamento-1X",
+      "f_hz": 181.61,
+      "db_acima_fundo": 3.85
+    },
+    {
+      "motor": "el1",
+      "alvo": "engrenamento",
+      "f_hz": 201.41,
+      "db_acima_fundo": 2.89
+    },
+    {
+      "motor": "el1",
+      "alvo": "engrenamento+1X",
+      "f_hz": 222.92,
+      "db_acima_fundo": 3.01
+    },
+    {
+      "motor": "el2",
+      "alvo": "engrenamento-1X",
+      "f_hz": 182.1,
+      "db_acima_fundo": 3.25
+    },
+    {
+      "motor": "el2",
+      "alvo": "engrenamento",
+      "f_hz": 202.33,
+      "db_acima_fundo": 1.98
+    },
+    {
+      "motor": "el2",
+      "alvo": "engrenamento+1X",
+      "f_hz": 222.56,
+      "db_acima_fundo": 8.41
+    },
+    {
+      "motor": "el3",
+      "alvo": "engrenamento-1X",
+      "f_hz": 181.93,
+      "db_acima_fundo": 3.62
+    },
+    {
+      "motor": "el3",
+      "alvo": "engrenamento",
+      "f_hz": 202.48,
+      "db_acima_fundo": 1.73
+    },
+    {
+      "motor": "el3",
+      "alvo": "engrenamento+1X",
+      "f_hz": 221.52,
+      "db_acima_fundo": 1.35
+    },
+    {
+      "motor": "el4",
+      "alvo": "engrenamento-1X",
+      "f_hz": 181.7,
+      "db_acima_fundo": 3.25
+    },
+    {
+      "motor": "el4",
+      "alvo": "engrenamento",
+      "f_hz": 199.78,
+      "db_acima_fundo": 3.0
+    },
+    {
+      "motor": "el4",
+      "alvo": "engrenamento+1X",
+      "f_hz": 224.51,
+      "db_acima_fundo": 2.67
+    },
+    {
+      "motor": "az1",
+      "alvo": "engrenamento-1X",
+      "f_hz": 183.83,
+      "db_acima_fundo": 1.12
+    },
+    {
+      "motor": "az1",
+      "alvo": "engrenamento",
+      "f_hz": 204.04,
+      "db_acima_fundo": 6.06
+    },
+    {
+      "motor": "az1",
+      "alvo": "engrenamento+1X",
+      "f_hz": 222.92,
+      "db_acima_fundo": 1.66
+    },
+    {
+      "motor": "az2",
+      "alvo": "engrenamento-1X",
+      "f_hz": 180.29,
+      "db_acima_fundo": 1.61
+    },
+    {
+      "motor": "az2",
+      "alvo": "engrenamento",
+      "f_hz": 201.87,
+      "db_acima_fundo": 2.62
+    },
+    {
+      "motor": "az2",
+      "alvo": "engrenamento+1X",
+      "f_hz": 223.64,
+      "db_acima_fundo": 1.61
+    },
+    {
+      "motor": "az3",
+      "alvo": "engrenamento-1X",
+      "f_hz": 180.57,
+      "db_acima_fundo": 0.48
+    },
+    {
+      "motor": "az3",
+      "alvo": "engrenamento",
+      "f_hz": 204.46,
+      "db_acima_fundo": 6.31
+    },
+    {
+      "motor": "az3",
+      "alvo": "engrenamento+1X",
+      "f_hz": 224.52,
+      "db_acima_fundo": 1.56
+    },
+    {
+      "motor": "az4",
+      "alvo": "engrenamento-1X",
+      "f_hz": 182.49,
+      "db_acima_fundo": 2.08
+    },
+    {
+      "motor": "az4",
+      "alvo": "engrenamento",
+      "f_hz": 202.56,
+      "db_acima_fundo": 2.06
+    },
+    {
+      "motor": "az4",
+      "alvo": "engrenamento+1X",
+      "f_hz": 224.15,
+      "db_acima_fundo": 1.43
+    }
+  ],
   "envelope": {
     "el1": {
       "pico_3_4_hz": 3.370637918778406,
       "banda_kurtograma_hz": [
         120.0,
         160.0
-      ]
+      ],
+      "destaque_3_4_hz_pct": 100.0,
+      "maior_pico_hz": 3.37
     },
     "el2": {
       "pico_3_4_hz": 3.368384673768631,
       "banda_kurtograma_hz": [
         40.0,
         80.0
-      ]
+      ],
+      "destaque_3_4_hz_pct": 98.2,
+      "maior_pico_hz": 20.22
     },
     "el3": {
       "pico_3_4_hz": 3.373585721307289,
       "banda_kurtograma_hz": [
         60.0,
         100.0
-      ]
+      ],
+      "destaque_3_4_hz_pct": 100.0,
+      "maior_pico_hz": 3.37
     },
     "az1": {
       "pico_3_4_hz": 3.7733746275581916,
       "banda_kurtograma_hz": [
         20.0,
         60.0
-      ]
+      ],
+      "destaque_3_4_hz_pct": 83.2,
+      "maior_pico_hz": 20.21
     },
     "az2": {
       "pico_3_4_hz": 3.36473933852806,
       "banda_kurtograma_hz": [
         280.0,
         320.0
-      ]
+      ],
+      "destaque_3_4_hz_pct": 100.0,
+      "maior_pico_hz": 3.36
     },
     "az3": {
       "pico_3_4_hz": 3.372791926336903,
       "banda_kurtograma_hz": [
         80.0,
         120.0
-      ]
+      ],
+      "destaque_3_4_hz_pct": 98.2,
+      "maior_pico_hz": 4.5
     },
     "az4": {
       "pico_3_4_hz": 3.366739879215566,
       "banda_kurtograma_hz": [
         60.0,
         100.0
-      ]
+      ],
+      "destaque_3_4_hz_pct": 100.0,
+      "maior_pico_hz": 6.73
     }
   }
 }

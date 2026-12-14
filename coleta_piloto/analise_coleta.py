@@ -207,10 +207,11 @@ def if_e_mahalanobis(F2):
     return pd.DataFrame(if_rows), pd.DataFrame(mat)
 
 
-def espectros(dados, nper):
+def espectros(dados, nper, movimento=0):
+    """Espectro de cada motor no primeiro (0) ou no segundo (1) movimento da captura."""
     out = {}
     for mid, d in dados.items():
-        s = SENTIDOS[d["grupo"]][0]
+        s = SENTIDOS[d["grupo"]][movimento]
         D = signal.detrend(d["mov"][s], axis=0)
         f, p = signal.welch(D, fs=d["fs"], nperseg=nper, axis=0)
         out[mid] = (f, p.sum(1))
@@ -258,7 +259,22 @@ def envelopes(dados):
     return out
 
 
+def destaque_no_envelope(f, m, alvo, larg=0.15, f_min=1.5, f_max=22.0):
+    """
+    O pico em torno de "alvo" se destaca no espectro de envelope? Devolve a parte (%) das
+    outras faixas de mesma largura cujo maior valor e menor que o dele, sem contar as faixas
+    vizinhas dos multiplos do alvo. Perto de 100: o pico nao e acaso.
+    """
+    maior = lambda c: m[(f > c - larg) & (f < c + larg)].max()
+    outras = [maior(c) for c in np.arange(f_min, f_max, larg) if min(abs(c - k * alvo) for k in range(1, 8)) > 2 * larg]
+    return float(np.mean(np.array(outras) < maior(alvo)) * 100)
+
+
 def picos_engrenagem(esp, freqs):
+    """
+    Maior valor a ate 2,5 Hz de cada frequencia calculada, e quanto ele fica acima do fundo vizinho.
+    Sempre existe um maior valor na faixa: so ha pico de fato quando db_acima_fundo e alto (3 dB ou mais).
+    """
     alvos = {"engrenamento-1X": freqs["engrenamento_entrada"] - freqs["motor_1x"],
              "engrenamento": freqs["engrenamento_entrada"],
              "engrenamento+1X": freqs["engrenamento_entrada"] + freqs["motor_1x"]}
@@ -335,27 +351,54 @@ def fig_pares(F10):
 
 
 def fig_espectro(esp, freqs):
-    fig, axes = plt.subplots(2, 1, figsize=(11, 6.4), sharex=True)
-    for ax, g in zip(axes, ["el", "az"]):
+    """Espectro dos oito motores, com as tres frequencias calculadas marcadas e explicadas na propria figura."""
+    fe, f1 = freqs["engrenamento_entrada"], freqs["motor_1x"]
+    fig, axes = plt.subplots(2, 1, figsize=(11, 6.5), sharex=True)
+    for ax, g, topo in zip(axes, ["el", "az"], [205, 47]):
         for mid, (f, p) in esp.items():
-            if not mid.startswith(g):
-                continue
-            ax.plot(f, np.sqrt(p) * 1000, lw=1.2, color=COR_MOTOR[mid[-1]], label=mid)
-        for nome, fa, cor in [("engrenamento", freqs["engrenamento_entrada"], COR_FALHA),
-                              ("bandas laterais", freqs["engrenamento_entrada"] - freqs["motor_1x"], CINZA),
-                              (None, freqs["engrenamento_entrada"] + freqs["motor_1x"], CINZA)]:
-            ax.axvline(fa, color=cor, ls="--", lw=1)
-        ax.set_ylabel("mg/$\\sqrt{\\mathrm{Hz}}$")
-        ax.set_title("Elevação, subida" if g == "el" else "Azimute, para a direita", loc="left")
-        ax.legend(frameon=False, ncol=4, loc="upper left")
-    ymax = axes[0].get_ylim()[1]
-    axes[0].text(freqs["engrenamento_entrada"] + 3, ymax * 0.9,
-                 f"engrenamento {freqs['engrenamento_entrada']:.0f} Hz", color=COR_FALHA, fontsize=9)
-    axes[0].text(freqs["engrenamento_entrada"] - freqs["motor_1x"] - 3, ymax * 0.75, "−1X", color=CINZA,
-                 fontsize=9, ha="right")
-    axes[0].text(freqs["engrenamento_entrada"] + freqs["motor_1x"] + 3, ymax * 0.75, "+1X", color=CINZA, fontsize=9)
-    axes[1].set_xlabel("Frequência (Hz)")
-    axes[1].set_xlim(2, 391)
+            if mid.startswith(g):
+                ax.plot(f, np.sqrt(p) * 1000, lw=1.2, color=COR_MOTOR[mid[-1]], label=mid)
+        ax.axvline(fe, color=COR_FALHA, ls="--", lw=1.2, zorder=0)
+        for k in (-1, 1):
+            ax.axvline(fe + k * f1, color=CINZA, ls="--", lw=1.2, zorder=0)
+        ax.set_ylim(0, topo)
+        ax.set_ylabel("vibração (mg/$\\sqrt{\\mathrm{Hz}}$)")
+        ax.set_title("Elevação, subida" if g == "el" else "Azimute, para a direita", loc="left", weight="bold")
+        ax.legend(frameon=False, ncol=2, loc="upper left")
+
+    def amp(mid, alvo):
+        f, p = esp[mid]
+        w = (f > alvo - 2.5) & (f < alvo + 2.5)
+        k = int(np.argmax(p[w]))
+        return float(f[w][k]), float(np.sqrt(p[w][k]) * 1000)
+
+    def circulo(ax, x, y, cor, alt):
+        ax.add_patch(matplotlib.patches.Ellipse((x, y), 11, alt, fill=False, ec=cor, lw=2, zorder=6))
+
+    a, b = axes
+    seta = dict(arrowstyle="->", lw=1.4)
+    x, y = amp("el1", fe)
+    circulo(a, x, y, COR_FALHA, 26)
+    a.annotate(f"1. Encontro dos dentes\ncalculado: {fe:.0f} Hz; medido: {x:.0f} Hz", xy=(x + 5, y + 6), xytext=(236, 88), fontsize=11,
+               color=COR_FALHA, weight="bold", arrowprops=dict(color=COR_FALHA, **seta))
+    for k, (tx, ty) in ((-1, (92, 118)), (1, (236, 62))):
+        x, y = amp("el1", fe + k * f1)
+        circulo(a, x, y, "#444444", 26)
+        texto = "2. Pico lateral\numa volta do motor antes" if k < 0 else "2. Pico lateral, uma volta do motor depois"
+        a.annotate(texto, xy=(x + 5.5 * k, y), xytext=(tx, ty), fontsize=11, color="#444444",
+                   arrowprops=dict(color="#444444", **seta))
+    for k in (-1, 1):
+        a.annotate("", xy=(fe + k * f1, 176), xytext=(fe, 176), arrowprops=dict(arrowstyle="<->", color="black", lw=1.2))
+        a.text(fe + k * f1 / 2, 181, f"{f1:.0f} Hz", ha="center", fontsize=10)
+    a.text(236, 176, "20 Hz = uma volta do motor", fontsize=10, va="center")
+    x, y = amp("az3", fe)
+    circulo(b, x, y - 1.5, COR_FALHA, 9)
+    b.annotate("1. Encontro dos dentes\nclaro em az2 e az3", xy=(x + 5, y), xytext=(236, 28), fontsize=11, color=COR_FALHA,
+               weight="bold", arrowprops=dict(color=COR_FALHA, **seta))
+    b.text(fe - f1 - 4, 30, "sem picos laterais claros", fontsize=11, color="#444444", ha="right")
+    b.set_xlabel("Frequência (Hz)")
+    b.set_xlim(2, 391)
+    fig.tight_layout(h_pad=1.2)
     salvar(fig, "coleta_espectro")
 
 
@@ -379,33 +422,50 @@ def fig_rms_janelas(F10):
 
 
 def fig_zscore(Z):
-    fig, axes = plt.subplots(2, 4, figsize=(11, 6.6), sharey="row")
-    for col, s in enumerate(["sobe", "desce", "direita", "esquerda"]):
-        sub = Z[Z.sentido == s]
-        for row, (campo, tit) in enumerate([("z_nivel", "Z sobre o nível"), ("z_mudanca", "Z sobre a mudança")]):
-            ax = axes[row, col]
+    """Em cima, o Z-score sobre o RMS medido; embaixo, sobre a mudanca de cada motor, que e a forma do metodo."""
+    fig, axes = plt.subplots(2, 4, figsize=(12, 6.9), sharex=True, sharey="row")
+    linhas = [("z_nivel", "(a) Compara o RMS medido", "mostra a divisão em pares, e não uma mudança", (-13, 11)),
+              ("z_mudanca", "(b) Compara quanto cada motor mudou", "a forma usada no método: mostra quem mudou mais que os outros", (-6.4, 7.4))]
+    for row, (campo, _, _, (lo, hi)) in enumerate(linhas):
+        for col, s in enumerate(["sobe", "desce", "direita", "esquerda"]):
+            ax, sub = axes[row, col], Z[Z.sentido == s]
+            for a, b, cor in [(-2, 2, "#e8f3e8"), (2, 3, "#fdeccb"), (-3, -2, "#fdeccb"), (3, hi, "#f9dcd8"), (lo, -3, "#f9dcd8")]:
+                ax.axhspan(a, b, color=cor, zorder=0, lw=0)
             for m, g in sub.groupby("motor_id"):
                 g = g.dropna(subset=[campo])
-                ax.plot(g.janela + 1, g[campo], "o-", ms=3.5, lw=1.1, color=COR_MOTOR[m[-1]], label=m)
-            for lv, c in [(2, CINZA), (3, COR_FALHA)]:
-                ax.axhline(lv, color=c, ls="--", lw=0.9)
-                ax.axhline(-lv, color=c, ls="--", lw=0.9)
+                ax.plot(g.janela + 1, g[campo], "o-", ms=4, lw=1.4, color=COR_MOTOR[m[-1]])
+            ax.set_ylim(lo, hi)
+            ax.set_xlim(0.6, 7.4)
+            ax.set_xticks(range(1, 8))
+            ax.grid(False)
+            ax.set_title(NOME_SENTIDO[s], fontsize=10.5, loc="left")
             if row == 1:
-                ax.axvspan(0.6, 3.4, color="#eeeeee", zorder=0)
-            if row == 1 and s == "desce":
-                alvo = sub[sub.motor_id == "el3"].dropna(subset=[campo]).iloc[-1]
-                ax.annotate("el3 se afasta\ndo grupo", xy=(alvo.janela + 0.85, alvo[campo]), xytext=(0.8, alvo[campo] - 0.2),
-                            fontsize=10, color=COR_FALHA, weight="bold", va="center",
-                            arrowprops=dict(arrowstyle="->", color=COR_FALHA, lw=1.6))
-            ax.set_title(f"{NOME_SENTIDO[s]}\n{tit}" if row == 0 else tit, fontsize=10, loc="left")
-            if col == 0:
-                ax.set_ylabel("Z")
-            if row == 1:
+                ax.axvline(3.5, color=CINZA, lw=1, ls=":")
                 ax.set_xlabel("Janela de 10 s")
-    handles = [plt.Line2D([], [], color=COR_MOTOR[k], marker="o", ms=4, lw=1.2) for k in "1234"]
-    fig.tight_layout(h_pad=1.5)
-    fig.legend(handles, [f"el{k} / az{k}" for k in "1234"], loc="upper center", ncol=4, frameon=False,
-               bbox_to_anchor=(0.5, 1.05))
+        axes[row, 0].set_ylabel("Z-score")
+        for y, nome in [(0, "normal"), (2.5, "alerta"), ((3 + hi) / 2, "crítico"), (-2.5, "alerta"), ((lo - 3) / 2, "crítico")]:
+            axes[row, 3].text(1.02, y, nome, transform=axes[row, 3].get_yaxis_transform(), fontsize=9.5, va="center",
+                              color="#444444")
+    nota = dict(fontsize=10, weight="bold", color=COR_FALHA)
+    axes[0, 0].text(7.2, 8.4, "el1 e el3: par\nque vibra mais", ha="right", va="center", fontsize=10, weight="bold")
+    axes[0, 0].text(7.2, -6.6, "el2 e el4: par\nque vibra menos", ha="right", va="center", fontsize=10, weight="bold")
+    axes[1, 0].text(2.05, -5.9, "referência", ha="center", fontsize=9.5, color="#444444")
+    for m, s, txt, pos in [("el3", "desce", "el3 mudou mais\nque os outros", (0.9, 5.6)),
+                           ("az3", "direita", "az3 vibrou um\npouco menos (7%)", (0.9, 5.6))]:
+        g = Z[(Z.sentido == s) & (Z.motor_id == m)].dropna(subset=["z_mudanca"])
+        alvo = g.iloc[-1] if m == "el3" else g[g.janela == 4].iloc[0]
+        ax = axes[1, 1 if m == "el3" else 2]
+        ax.add_patch(matplotlib.patches.Ellipse((alvo.janela + 1 - (0.5 if m == "el3" else 0), alvo.z_mudanca - (0.5 if m == "el3" else 0)),
+                                                1.9 if m == "el3" else 0.9, 2.4 if m == "el3" else 1.2, fill=False, ec=COR_FALHA, lw=2, zorder=6))
+        ax.text(*pos, txt, va="center", **nota)
+    handles = [plt.Line2D([], [], color=COR_MOTOR[k], marker="o", ms=4, lw=1.4) for k in "1234"]
+    fig.tight_layout(h_pad=4.0, rect=(0, 0, 1, 0.91))
+    for row, (_, tit, sub_, _) in enumerate(linhas):
+        caixa = axes[row, 0].get_position()
+        fig.text(caixa.x0, caixa.y1 + 0.043, tit, fontsize=12.5, weight="bold")
+        fig.text(caixa.x0 + (0.235 if row == 0 else 0.335), caixa.y1 + 0.043, sub_, fontsize=11, color="#444444")
+    fig.legend(handles, [f"motor {k} (el{k} ou az{k})" for k in "1234"], loc="upper center", ncol=4, frameon=False,
+               bbox_to_anchor=(0.5, 1.01))
     salvar(fig, "coleta_zscore")
 
 
@@ -508,6 +568,7 @@ def main():
     env = envelopes(dados)
     dist = distancia_espectral(dados)
     eng = picos_engrenagem(esp, freqs)
+    eng2 = picos_engrenagem(espectros(dados, 4096, movimento=1), freqs)
 
     # pares: razao media do par alto / par baixo por sentido
     med = F10.groupby(["motor_id", "sentido"]).rms.mean()
@@ -528,8 +589,10 @@ def main():
     sig = 1.4826 * np.median(np.abs(ds - np.median(ds)))
     picos_env = {}
     for mid, (f, m, banda) in env.items():
-        w = (f > 3.0) & (f < 3.8)
-        picos_env[mid] = dict(pico_3_4_hz=float(f[w][np.argmax(m[w])]), banda_kurtograma_hz=list(map(float, banda)))
+        w, faixa = (f > 3.0) & (f < 3.8), (f > 1.5) & (f < 22)
+        picos_env[mid] = dict(pico_3_4_hz=float(f[w][np.argmax(m[w])]), banda_kurtograma_hz=list(map(float, banda)),
+                              destaque_3_4_hz_pct=round(destaque_no_envelope(f, m, freqs["coroa_entrada"]), 1),
+                              maior_pico_hz=round(float(f[faixa][np.argmax(m[faixa])]), 2))
 
     # ruido com o motor parado (RMS em blocos de 0,5 s dos trechos parados)
     ruido = {}
@@ -591,6 +654,7 @@ def main():
             "proprio_motor_pct_critico": MAT[MAT.ref == MAT.teste][["ref", "sentido", "n", "pct_critico"]].round(1).to_dict("records")},
         "distancia_espectral_db": dist.round(2).to_dict("records"),
         "engrenagem_picos": eng.round(2).to_dict("records"),
+        "engrenagem_picos_segundo_movimento": eng2.round(2).to_dict("records"),
         "envelope": picos_env,
     }
     with open(NUMEROS, "w", encoding="utf-8") as fh:

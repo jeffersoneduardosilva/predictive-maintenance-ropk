@@ -45,7 +45,7 @@ No ROPK, o perfil vem da documentação da antena e da coleta piloto:
 | Redução total | 18.187 voltas do motor por volta da antena | manual da antena (ESSCO, 1972) |
 | Primeiro estágio do redutor | pinhão de 10 dentes, coroa de 60 | relatório de vibração de 2025 |
 | Rotação do motor (1X) | velocidade da antena × 18.187 / 360: 20,2 Hz a 0,4°/s | `f_motor_ropk` |
-| Engrenamento | 10 × 1X: 202,1 Hz a 0,4°/s | confirmado na coleta: picos entre 201,6 e 204,3 Hz |
+| Engrenamento | 10 × 1X: 202,1 Hz a 0,4°/s | confirmado na coleta: pico claro em cinco dos oito motores, entre 201,6 e 204,3 Hz |
 | Faixa do rolamento | em torno de 3,6 × 1X | faixa típica de rolamentos de esferas; o normal é o medido na coleta |
 
 <a name="3-atributos-da-janela"></a>

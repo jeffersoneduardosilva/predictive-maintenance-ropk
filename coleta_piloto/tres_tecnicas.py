@@ -167,11 +167,12 @@ def energia_por_faixa(dados, motor="el3", sentido="desce"):
             "parcela_do_aumento_pct": (100 * (depois - antes) / (depois - antes).sum()).round(1).tolist()}
 
 
-# Colunas da figura, na ordem de leitura: as tres tecnicas do metodo e, por ultimo, o Z-score de um motor so.
-COLUNAS = [("z_grupo", "Z-score,\nquatro motores", "os outros motores\ndo eixo"),
-           ("if", "Isolation\nForest", "o normal\ndo grupo"),
-           ("mahalanobis", "Mahalanobis", "o normal do\npróprio motor"),
-           ("z_proprio", "Z-score,\num motor", "o normal do\npróprio motor")]
+# Colunas da figura: as tres tecnicas do metodo e, separado, o Z-score de um motor so, que entra apenas como
+# comparacao. Em cada uma: posicao, coluna dos dados, nome, o que mede e com o que compara.
+COLUNAS = [(0, "z_grupo", "Z-score,\nquatro motores", "só o RMS", "os outros motores\ndo eixo"),
+           (1, "if", "Isolation\nForest", "7 atributos", "o normal\ndo grupo"),
+           (2, "mahalanobis", "Mahalanobis", "7 atributos", "o normal do\npróprio motor"),
+           (3.3, "z_proprio", "Z-score,\num motor", "só o RMS", "o normal do\npróprio motor")]
 CLASSES = [(10, "#e3edf7", "até 10%: perto do esperado"), (50, "#86b6dd", "de 11% a 50%"),
            (100, "#1f4e79", "mais de 50%: a maioria das janelas")]
 
@@ -179,7 +180,7 @@ CLASSES = [(10, "#e3edf7", "até 10%: perto do esperado"), (50, "#86b6dd", "de 1
 def figura(te, nome):
     """Uma linha por trecho (motor e sentido). Trecho sem janelas suficientes aparece como nao avaliado."""
     tab = te.groupby(["sentido", "motor_id"])[list(TECNICAS)].mean() * 100
-    fig, ax = plt.subplots(figsize=(9.4, 7.9))
+    fig, ax = plt.subplots(figsize=(9.8, 7.5))
     y, marcas = 0.0, []
     for s, titulo in NOME_SENTIDO.items():
         ax.text(0, y + 0.62, titulo, fontsize=11, weight="bold", va="center")
@@ -187,33 +188,38 @@ def figura(te, nome):
         for m in [k for k in PASTAS.values() if k.startswith("el" if s in SENTIDOS["elevacao"] else "az")]:
             marcas.append((y + 0.5, m))
             if (s, m) not in tab.index:
-                ax.add_patch(plt.Rectangle((0.02, y + 0.04), 3.96, 0.92, fc="white", ec="#b5b5b5", hatch="////", lw=0))
-                ax.text(2, y + 0.5, "não avaliado: o sensor girou nesse trecho", ha="center", va="center", fontsize=10,
+                ax.add_patch(plt.Rectangle((0.02, y + 0.04), 4.26, 0.92, fc="white", ec="#b5b5b5", hatch="////", lw=0))
+                ax.text(2.15, y + 0.5, "não avaliado: o sensor girou nesse trecho", ha="center", va="center", fontsize=10,
                         bbox=dict(fc="white", ec="none", pad=2))
             else:
-                for c, (t, _, _) in enumerate(COLUNAS):
+                for c, t, *_ in COLUNAS:
                     v = tab.loc[(s, m), t]
                     cor = next(h for lim, h, _ in CLASSES if round(v) <= lim)
                     ax.add_patch(plt.Rectangle((c + 0.02, y + 0.04), 0.96, 0.92, fc=cor, ec="none"))
                     ax.text(c + 0.5, y + 0.5, f"{v:.0f}%", ha="center", va="center", fontsize=11,
                             color="white" if cor == CLASSES[-1][1] else "black")
                 if (tab.loc[(s, m)] > 50).all():
-                    ax.add_patch(plt.Rectangle((-0.01, y), 4.02, 1.0, fc="none", ec=COR_FALHA, lw=2.5, zorder=5))
-                    ax.text(4.08, y + 0.5, "alto nas\nquatro colunas", color=COR_FALHA, weight="bold", fontsize=10, va="center")
+                    ax.add_patch(plt.Rectangle((-0.01, y), 4.32, 1.0, fc="none", ec=COR_FALHA, lw=2.5, zorder=5))
+                    ax.text(4.38, y + 0.5, "alto nas\nquatro colunas", color=COR_FALHA, weight="bold", fontsize=10, va="center")
             y += 1.0
         y += 0.15
-    for c, (_, tec, ref) in enumerate(COLUNAS):
-        ax.text(c + 0.5, -1.75, tec, ha="center", va="center", fontsize=11, weight="bold")
-        ax.text(c + 0.5, -0.45, ref, ha="center", va="center", fontsize=9, color="#444444")
-    ax.text(-0.06, -0.45, "compara com:", ha="right", va="center", fontsize=9, color="#444444")
+    for c, _, tec, mede, ref in COLUNAS:
+        ax.text(c + 0.5, -2.75, tec, ha="center", va="center", fontsize=11, weight="bold")
+        ax.text(c + 0.5, -1.6, mede, ha="center", va="center", fontsize=9.5, color="#333333")
+        ax.text(c + 0.5, -0.45, ref, ha="center", va="center", fontsize=9.5, color="#333333")
+    for v, rotulo in ((-1.6, "mede:"), (-0.45, "compara com:")):
+        ax.text(-0.06, v, rotulo, ha="right", va="center", fontsize=9.5, color="#333333")
+    for a, b, rotulo in ((0.05, 2.95, "Técnicas do método"), (3.3, 4.3, "Só para comparação")):
+        ax.plot([a, b], [-3.5, -3.5], color="#333333", lw=1.2)
+        ax.text((a + b) / 2, -3.85, rotulo, ha="center", va="center", fontsize=10.5, style="italic")
     ax.set_yticks([v for v, _ in marcas])
     ax.set_yticklabels([m for _, m in marcas], fontsize=11)
     ax.set_xticks([])
     ax.tick_params(length=0)
     ax.grid(False)
     ax.spines[:].set_visible(False)
-    ax.set_xlim(-0.02, 4.75)
-    ax.set_ylim(y, -2.4)
+    ax.set_xlim(-0.02, 5.05)
+    ax.set_ylim(y, -4.2)
     ax.legend([plt.Rectangle((0, 0), 1, 1, fc=h) for _, h, _ in CLASSES], [r for _, _, r in CLASSES], ncol=3,
               frameon=False, loc="upper center", bbox_to_anchor=(0.42, 0.01), fontsize=10)
     salvar(fig, nome)
