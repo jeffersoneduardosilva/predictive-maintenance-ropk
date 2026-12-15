@@ -131,7 +131,8 @@ def frequencias_trem_ropk(velocidade_antena_graus_s: float) -> dict:
     }
 
 
-# ROPK -- servomotor da antena, sensor triaxial (ADXL345), 1 kHz.
+# ROPK -- servomotor da antena, sensor triaxial (ADXL345), 800 leituras/s (I2C).
+# A analise vai ate 400 Hz; na coleta, a taxa medida em cada arquivo substitui fs.
 # f_rot_nominal = 50 Hz e o 1X com a antena a cerca de 1 grau/s (3.000 rpm,
 # rotacao nominal da placa) e e a referencia em que as bandas abaixo estao
 # escritas. Para outra velocidade, passe f_rot=f_motor_ropk(v) ao extrator
@@ -142,7 +143,7 @@ def frequencias_trem_ropk(velocidade_antena_graus_s: float) -> dict:
 # proprio motor, medido na coleta piloto.
 PERFIL_ROPK = PerfilMaquina(
     nome="ROPK",
-    fs=1000,
+    fs=800,
     f_rot_nominal=50.0,
     band_width_hz=6.0,
     bearing_bands={"pista_externa": (178.0, 160.0, 215.0)},
@@ -151,7 +152,7 @@ PERFIL_ROPK = PerfilMaquina(
     usa_rastreio_1x=True,
     envelope_band_width_hz=40.0,
     envelope_f_min_hz=60.0,
-    envelope_f_max_hz=490.0,
+    envelope_f_max_hz=390.0,
 )
 
 # CWRU -- bancada de rolamento SKF 6205-2RS (drive end). Mono-axial, fs = 12 kHz.

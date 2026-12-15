@@ -51,7 +51,7 @@ No ROPK, o perfil vem da documentação da antena e da coleta piloto:
 <a name="3-atributos-da-janela"></a>
 ## 3. Atributos da janela
 
-Uma janela de 10 s a 1.000 leituras por segundo tem dez mil leituras por eixo. Ela é resumida em 22 números: a
+Uma janela de 10 s a 800 leituras por segundo tem oito mil leituras por eixo. Ela é resumida em 22 números: a
 intensidade (RMS), a presença de batidas (curtose, fator de crista), a energia em 1X, 2X, 3X e nas faixas de rolamento, e
 a direção da vibração. Cada base pública usa cinco deles, escolhidos conforme a falha que ela contém.
 

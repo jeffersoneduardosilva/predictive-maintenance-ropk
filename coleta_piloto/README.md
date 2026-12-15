@@ -53,8 +53,10 @@ direita e volta.
 
 **Cuidados ao usar:**
 
-- O começo de cada arquivo, antes do salto na coluna `amostra`, é resto da captura anterior. A análise o descarta.
-- A taxa real é de cerca de 782 leituras por segundo, e não 800.
+- O começo de cada arquivo, antes do salto na coluna `amostra`, é resto da captura anterior: enquanto o notebook está
+  desconectado, o nó guarda até 12.000 leituras (15 s) e as envia quando a conexão volta. A análise o descarta.
+- O nó foi configurado para 800 leituras por segundo; a taxa medida é de cerca de 782, porque o ritmo é dado pelo
+  relógio do próprio sensor. A análise usa a taxa medida em cada arquivo.
 - Em duas capturas o sensor girou no lugar (`Motor 4`, ponto do motor, e `Motor 3`, gaiola). A análise descarta o
   trecho do Motor 4 pela mudança na direção da gravidade.
 

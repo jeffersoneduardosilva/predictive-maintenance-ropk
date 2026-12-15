@@ -68,6 +68,8 @@ posição fixa, para o motor a 50 Hz, a sua rotação nominal:
 | `band_bpfi_rms` | 235 a 315 Hz | batidas na pista interna do rolamento |
 | `band_high_rms` | 315 a 500 Hz | alta frequência: desgaste |
 
+No ROPK, a 800 leituras por segundo, a análise vai até 400 Hz, e a última faixa fica entre 315 e 400 Hz.
+
 ## Em que direção está cada frequência
 
 O desbalanceamento empurra o motor para os lados (direção radial, *x* e *y*); o desalinhamento empurra também ao longo do
